@@ -1,8 +1,8 @@
 Welcome to the machines-in-motion.github.io wiki!
 
-## Catkin
+# Catkin
 
-# Compile catkin with python3
+## Compile catkin with python3
 
 To compile your workspace with python3 instead of python3, run
 
