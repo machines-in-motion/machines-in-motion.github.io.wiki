@@ -13,7 +13,7 @@ mv workspace workspace_laas
 source /opt/ros/melodic/setup.bash
 # build
 cd workspace_laas
-catkin config --install -DCMAKE_BUILD_TYPE=Release
+catkin config --install -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=`which python2`
 catkin build
 cd -
 # mv back your own workspace
@@ -31,7 +31,7 @@ cp core/admittance_control_op_point/__init__.py tools
 cd -
 # fix dynamic graph data storage bug
 cd workspace_laas/not_catkin/third_party/laas/dynamic-graph
-wget
+wget https://raw.githubusercontent.com/machines-in-motion/machines-in-motion.github.io/master/small_patches/trace.patch
 git apply trace.patch
 ```
 
