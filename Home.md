@@ -1,4 +1,4 @@
-Welcome to the machines-in-motion.github.io wiki!
+# Welcome to the machines-in-motion.github.io wiki!
 
 # Catkin
 
