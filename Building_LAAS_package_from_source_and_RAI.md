@@ -33,6 +33,10 @@ cd -
 cd workspace_laas/not_catkin/third_party/laas/dynamic-graph
 wget https://raw.githubusercontent.com/machines-in-motion/machines-in-motion.github.io/master/small_patches/trace.patch
 git apply trace.patch
+#fix sot-dynamic-pinocchio
+cd workspace_laas/src/not_catkin/third_party/laas/sot-dynamic-pinocchio/
+git checkout devel
+git pull origin devel
 ```
 
 # RAI
