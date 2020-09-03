@@ -71,9 +71,3 @@ cd workspace_laas/src/not_catkin/third_party/laas/sot-dynamic-pinocchio/
 git checkout devel
 git pull origin devel
 ```
-
-### RAI
-Install RAI and dependencies at your virtualevn.
-```
-export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH
-```
