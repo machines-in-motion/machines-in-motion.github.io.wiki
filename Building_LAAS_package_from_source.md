@@ -46,8 +46,9 @@ Traceback (most recent call last):
 ImportError /.../workspace/devel/.private/dg_tools/lib/plugin/dg_tools.so: undefined symbol: _ZNK5Eigen14QuadProgCommon6resultEv
 ```
 
-Assuming you install eigen-quadprog from the robotpkg you need to do a small trick.
-In `/opt/openrobots/lib/pkgconfig/eigen-quadprog.pc`, change:
+Assuming you install eigen-quadprog from the robotpkg,
+at the point of writing (28 August 2020) the `.pc` file for eigen-quadprog is broken..
+Therefore in `/opt/openrobots/lib/pkgconfig/eigen-quadprog.pc` change:
 ```
 Libs: -Wl,-rpath,${libdir} -L${libdir}
 ```
