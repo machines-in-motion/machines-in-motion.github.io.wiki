@@ -1,4 +1,4 @@
-### RAI
+# RAI
 Install RAI and dependencies at your virtualevn.
 The python3 being the default it causes trouble for now with RAI so the following helps before you run `rai`.
 ```
