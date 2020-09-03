@@ -2,5 +2,4 @@
 
 In this wiki we provide informations in order to use and build the software stack from LAAS, ODRI and MiM.
 
-see how to:
-- [use catkin](use_catkin)
+see the side bar in order to get the list of available information and pages.
