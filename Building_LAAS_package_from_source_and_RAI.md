@@ -24,27 +24,46 @@ source workspace_laas/install/setup.sh
 ```
 
 ## Troubleshooting section:
+
+### Cannot find Oscillator in sot_tools
+
 ```
 # fix the installation
 cd workspace_laas/install/lib/python2.7/dist-packages/dynamic_graph/sot
 cp core/admittance_control_op_point/__init__.py tools
 cd -
-# fix dynamic graph data storage bug
+```
+
+### Linking error on eigen-quadprog from dg_tools
+
+Assuming you install eigen-quadprog from the robotpkg you need to do a small trick.
+In `/opt/openrobots/lib/pkgconfig/eigen-quadprog.pc`, change:
+```
+Libs: -Wl,-rpath,${libdir} -L${libdir}
+```
+into
+```
+Libs: -Wl,-rpath,${libdir} -L${libdir} eigen-quadprog
+```
+
+### fix dynamic graph data storage bug
+```
 cd workspace_laas/not_catkin/third_party/laas/dynamic-graph
 wget https://raw.githubusercontent.com/machines-in-motion/machines-in-motion.github.io/master/small_patches/trace.patch
 git apply trace.patch
-#fix sot-dynamic-pinocchio
+```
+
+### fix the impendance controller
+The error is linked to the master of sot-dynamic-pinocchio.
+The issue has been merged to the devel branch.
+```
 cd workspace_laas/src/not_catkin/third_party/laas/sot-dynamic-pinocchio/
 git checkout devel
 git pull origin devel
 ```
 
-# RAI
+### RAI
 Install RAI and dependencies at your virtualevn.
 ```
 export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH
 ```
-
-
-
-
