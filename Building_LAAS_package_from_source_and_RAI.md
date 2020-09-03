@@ -36,6 +36,16 @@ cd -
 
 ### Linking error on eigen-quadprog from dg_tools
 
+The following error might be what you see:
+```
+Traceback (most recent call last):
+  File "basic.py", line 1, in <module>
+    from dynamic_graph_manager import dg_tools
+  File "/.../workspace/devel/lib/python3/dist-package/dyanmic_graph_manager/dg_tools/__init__.py", line 23, in <modeule>
+    from . import wrap
+ImportError /.../workspace/devel/.private/dg_tools/lib/plugin/dg_tools.so: undefined symbol: _ZNK5Eigen14QuadProgCommon6resultEv
+```
+
 Assuming you install eigen-quadprog from the robotpkg you need to do a small trick.
 In `/opt/openrobots/lib/pkgconfig/eigen-quadprog.pc`, change:
 ```
