@@ -8,6 +8,9 @@ Go to your workspace.
 mv workspace workspace_cp
 # clone the LAAS repositories in workspace_laas/
 treep --clone ALL_LAAS
+cd workspace/src/not_catkin/third_party/laas/
+git clone https://github.com/laas/simple_humanoid_description.git
+cd -
 mv workspace workspace_laas
 # source only ros
 source /opt/ros/melodic/setup.bash
