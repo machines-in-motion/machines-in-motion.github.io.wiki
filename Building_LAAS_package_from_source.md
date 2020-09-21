@@ -59,7 +59,7 @@ Libs: -Wl,-rpath,${libdir} -L${libdir} eigen-quadprog
 
 ### fix dynamic graph data storage bug
 ```
-cd workspace_laas/src/not_catkin/third_party/laas/dynamic-graph
+cd workspace_laas/src/dynamic-graph
 wget https://raw.githubusercontent.com/machines-in-motion/machines-in-motion.github.io/master/small_patches/trace.patch
 git apply trace.patch
 ```
