@@ -68,7 +68,7 @@ git apply trace.patch
 The error is linked to the master of sot-dynamic-pinocchio.
 The issue has been merged to the devel branch.
 ```
-cd workspace_laas/src/not_catkin/third_party/laas/sot-dynamic-pinocchio/
+cd workspace_laas/src/sot-dynamic-pinocchio/
 git checkout devel
 git pull origin devel
 ```
