@@ -20,7 +20,7 @@ source python27/bin/activate
 Install a few python packages
 
 ```
-pip install numpy scipy empy pyyaml rospkg catkin_pkg robotpkg-eiquadprog
+pip install numpy scipy empy pyyaml rospkg catkin_pkg
 ```
 
 Then compile your workspace as usual
