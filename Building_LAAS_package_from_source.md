@@ -13,7 +13,7 @@ mv workspace workspace_laas
 source /opt/ros/melodic/setup.bash
 # build
 cd workspace_laas
-catkin config --install -DINSTALL_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=/usr/bin/python2
+catkin config --install -DINSTALL_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=`which python` -DPYTHON_DEB_LAYOUT=ON
 catkin build
 cd -
 # mv back your own workspace
