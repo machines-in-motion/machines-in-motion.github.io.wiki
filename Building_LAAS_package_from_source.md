@@ -54,7 +54,7 @@ Libs: -Wl,-rpath,${libdir} -L${libdir}
 ```
 into
 ```
-Libs: -Wl,-rpath,${libdir} -L${libdir} eigen-quadprog
+Libs: -Wl,-rpath,${libdir} -L${libdir} -leigen-quadprog
 ```
 
 ### fix dynamic graph data storage bug
