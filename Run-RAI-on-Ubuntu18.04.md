@@ -4,3 +4,8 @@ The python3 being the default it causes trouble for now with RAI so the followin
 ```
 export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH
 ```
+
+hence one can create an alias in the `~/.bashrc` or `~/.bash_aliases`:
+```
+alias rai='export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH && rai'
+```
