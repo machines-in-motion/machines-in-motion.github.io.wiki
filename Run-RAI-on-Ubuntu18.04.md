@@ -9,3 +9,11 @@ hence one can create an alias in the `~/.bashrc` or `~/.bash_aliases`:
 ```
 alias rai='export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH && rai'
 ```
+
+Recommended (not tested yet)
+
+Most probably you can just use a virtual environment and add to it your pre-installed debian pyqt5
+```
+source python27/bin/activate
+pip install vext.pyqt5
+```
