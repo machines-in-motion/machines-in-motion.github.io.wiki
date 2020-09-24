@@ -20,7 +20,8 @@ source python27/bin/activate
 Install a few python packages
 
 ```
-pip install numpy scipy empy pyyaml rospkg catkin_pkg
+pip install numpy scipy empy pyyaml rospkg catkin_pkg matplotlib vext.pyqt5
+
 ```
 
 Then compile your workspace as usual
