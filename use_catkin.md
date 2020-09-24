@@ -20,7 +20,7 @@ source python27/bin/activate
 Install a few python packages
 
 ```
-pip install numpy scipy empy pyyaml rospkg catkin_pkg matplotlib vext.pyqt5
+pip install numpy scipy empy pyyaml rospkg catkin_pkg matplotlib vext.pyqt5 enum
 
 ```
 
