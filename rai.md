@@ -24,4 +24,9 @@ This executable explore the current folder for data and therefore fails if it do
 
 Install RAI and dependencies at your virtualenv.
 The python3 being the default it causes trouble for now with RAI so the following helps before you run `rai`.
-```
+
+## TODO
+
+- point to the documentation
+- Add some screenshots here
+- Explain
