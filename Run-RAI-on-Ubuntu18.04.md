@@ -1,19 +1,27 @@
 # RAI
-Install RAI and dependencies at your virtualevn.
-The python3 being the default it causes trouble for now with RAI so the following helps before you run `rai`.
+
+## Installation (Ubuntu18.04 Python3)
+
+Ongoing development but theoretically:
 ```
-export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH
+pip3 install robotics_analysis_interface
 ```
 
-hence one can create an alias in the `~/.bashrc` or `~/.bash_aliases`:
-```
-alias rai='export PYTHONPATH=/usr/lib/python2.7/dist-packages:$PYTHONPATH && rai'
-```
+## Installation (Ubuntu18.04 Python2)
 
-Recommended (not tested yet)
-
-Most probably you can just use a virtual environment and add to it your pre-installed debian pyqt5
+Download it:
+```
+git clone git@gitlab.is.tue.mpg.de:amd-clmc/amd-robot-plotting-framework.git
+```
+Create a [[python2 virual environment|python_virtual_environment]].
+The RAI dependencies should already be install in the Python2 virtual environment if follow the above tutorial.
+Therefore just execute:
 ```
 source python27/bin/activate
-pip install vext.pyqt5
+rai
+```
+This executable explore the current folder for data and therefore fails if it does not find any, please read the Warning/Error message attentively.
+
+Install RAI and dependencies at your virtualenv.
+The python3 being the default it causes trouble for now with RAI so the following helps before you run `rai`.
 ```
