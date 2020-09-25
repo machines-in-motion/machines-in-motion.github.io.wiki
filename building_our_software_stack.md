@@ -1,4 +1,8 @@
-# Notes on running software stack on macOS
+# Build and run our software stack on Ubuntu 18.04
+
+
+
+# Build and run our software stack on macOS
 
 This installation assumes you are running python3. In addition, it's assumed you have Homebrew installed.
 
