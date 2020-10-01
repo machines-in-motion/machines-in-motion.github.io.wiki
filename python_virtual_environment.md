@@ -1,6 +1,6 @@
 # Create a Python2 virtual environment
 
-You will need to use a virtual environment for compiling everything with python3.
+You will need to use a virtual environment for compiling everything with python2.
 For this, create a new `virtualenv`
 
 ```
