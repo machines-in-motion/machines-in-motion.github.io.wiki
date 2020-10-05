@@ -6,17 +6,27 @@ See the side bar in order to get the list of available information and pages.
 
 # Adding an entry in the wiki
 
-Please do not hesitate to add or edit entries in this wiki.
+## Please do not hesitate to add or edit entries in this wiki.
 
-For creating a new page:
+## For creating a new page:
 - Click on the `New Page` button
 - Edit the title (markdown file name), it NEEDS to be formatted like this: `my_title_which_is_the_markdown_file_name`)
 - Edit the side bar and add a link to your new page using a link. While editing the side bar you have plenty of examples for linking your page.
 
-
-
-Editing a page:
+## Editing a page:
 - Just click on the edit button (the pencil)
 - Click on "Save the page". (NOT ON NEW PAGE!!!)
+
+## Adding images and pdfs and other documents:
+
+Clone the wiki locally:
+```
+git clone git@github.com:machines-in-motion/machines-in-motion.github.io.wiki.git
+cp ~/Pictures/my_pictures.png machines-in-motion.github.io.wiki/pictures/
+cp ~/Documents/my_doc.pdf machines-in-motion.github.io.wiki/documents/
+```
+Create the folder if necessary ;)
+Then link your image by using the github interface.
+
 
 Thank you for your participation!
