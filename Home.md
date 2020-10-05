@@ -10,7 +10,7 @@ See the side bar in order to get the list of available information and pages.
 
 ## For creating a new page:
 - Click on the `New Page` button
-![create_new_page](pictures/home/create_new_page.png)
+![create_new_page](https://github.com/machines-in-motion/machines-in-motion.github.io.wiki.git/pictures/home/create_new_page.png)
 - Edit the title (markdown file name), it NEEDS to be formatted like this: `my_title_which_is_the_markdown_file_name`)
 - Edit the side bar and add a link to your new page using a link. While editing the side bar you have plenty of examples for linking your page.
 
