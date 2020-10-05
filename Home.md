@@ -14,6 +14,9 @@ See the side bar in order to get the list of available information and pages.
 [[pictures/home/create_new_page.png]]
 
 - Edit the title (markdown file name), it NEEDS to be formatted like this: `my_title_which_is_the_markdown_file_name`)
+
+[[pictures/home/new_page.png]]
+
 - Edit the side bar and add a link to your new page using a link. While editing the side bar you have plenty of examples for linking your page.
 
 ## Editing a page:
