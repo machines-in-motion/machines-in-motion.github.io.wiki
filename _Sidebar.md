@@ -11,3 +11,8 @@
     - Our code base
         - [[Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
         - [[Building our software stack|building_our_software_stack]]
+- Tutorials
+    - Solo12
+        - [[Simulating Solo12|solo12_simulation]]
+
+
