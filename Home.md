@@ -9,8 +9,11 @@ See the side bar in order to get the list of available information and pages.
 Please do not hesitate to add or edit entries in this wiki.
 
 For creating a new page:
-- The page name NEEDS to be formatted like this: file_name
+- Click on the `New Page` button
+- Edit the title (markdown file name), it NEEDS to be formatted like this: `my_title_which_is_the_markdown_file_name`)
 - Edit the side bar and add a link to your new page using a link. While editing the side bar you have plenty of examples for linking your page.
+
+
 
 Editing a page:
 - Just click on the edit button (the pencil)
