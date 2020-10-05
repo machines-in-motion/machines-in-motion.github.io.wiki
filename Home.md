@@ -17,7 +17,10 @@ See the side bar in order to get the list of available information and pages.
 
 [[pictures/home/new_page.png]]
 
-- Edit the side bar and add a link to your new page using a link. While editing the side bar you have plenty of examples for linking your page.
+- Edit the side bar (click on the pen button) and add a link to your new page using a link (see below). While editing the side bar you have plenty of examples for linking your page.
+
+[[side_bar_edition.png]]
+[[side_bar.png]]
 
 ## Editing a page:
 - Just click on the edit button (the pencil)
