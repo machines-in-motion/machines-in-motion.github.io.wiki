@@ -22,6 +22,7 @@ See the side bar in order to get the list of available information and pages.
 [[pictures/home/side_bar.png]]
 
 - Add a link to your new page using a link (see below). While editing the side bar you have plenty of examples for linking your page.
+  A link is done like `[[ Some text | the_markdown_file_name ]]`
 
 [[pictures/home/side_bar_edition.png]]
 
