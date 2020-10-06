@@ -29,7 +29,7 @@ See the side bar in order to get the list of available information and pages.
 
 ## Editing a page:
 - Just click on the edit button (the pencil)
-- Click on "Save the page". (NOT ON NEW PAGE!!!)
+- Click on "Save the page". (**not on new page** ;) )
 
 ## Adding images and pdfs and other documents:
 
