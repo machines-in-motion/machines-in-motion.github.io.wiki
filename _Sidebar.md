@@ -4,7 +4,8 @@
     - Build tools
         - [[Chaining ROS1/2 workspaces|chain_ros_workspace]]
         - [[Super Build and CMake modules (ROS 1/2 tools)|super_build_and_cmake]]
-        - [[Catkin|super_build_and_cmake]]
+        - [[Use Catkin|use_catkin]]
+        - [[Use Catkin|use_colcon]]
     - Dependencies
         - [[Ubuntu/RT Preempt installation|ubuntu_rt_preempt_installation]]
         - [[LAAS packages from source|laas_package_from_source]]
