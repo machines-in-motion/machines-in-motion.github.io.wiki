@@ -24,3 +24,10 @@ for selected package(s):
 ```bash
 colcon test --packages-select package_name --event-handlers console_direct+
 ```
+
+## Visualize the dependency of your workspace
+
+```bash
+colcon graph --dot --legend | dot -Tpdf -o /tmp/dependencies_graph.pdf
+firefox /tmp/dependencies_graph.pdf
+```
