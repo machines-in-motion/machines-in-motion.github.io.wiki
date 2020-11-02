@@ -31,3 +31,12 @@ colcon test --packages-select package_name --event-handlers console_direct+
 colcon graph --dot --legend | dot -Tpdf -o /tmp/dependencies_graph.pdf
 firefox /tmp/dependencies_graph.pdf
 ```
+
+## colcon-cd and colcon-argcomplete
+
+In order to activate the colcon-cd and colcon completion functionnalities you need to add these lines in you bashrc:
+```bash
+# colcon
+source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+source /usr/share/colcon_cd/function/colcon_cd.sh
+```
