@@ -1,5 +1,6 @@
 - [[Home Page|Home]]
 - [[Contribute to the wiki | wiki_contribution]]
+- [[Logo]]
 - Building Code Base
     - Build tools
         - [[Chaining ROS1/2 workspaces|chain_ros_workspace]]
