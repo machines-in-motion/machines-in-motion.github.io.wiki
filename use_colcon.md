@@ -6,6 +6,7 @@ See [[ in this wiki | super_build_and_cmake]] and in the [[ official documentati
 
 ## Installation
 
+With pip (installed in `/usr/local` with sudo is used).
 ```bash
 pip install -U colcon-common-extensions pytest setuptools
 ```
@@ -46,7 +47,7 @@ In order to activate the colcon-cd and colcon completion functionnalities you ne
 source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 source /usr/share/colcon_cd/function/colcon_cd.sh
 ```
-or 
+or if you installed it with pip:
 ```bash
 # colcon
 source /usr/local/share/colcon_argcomplete/hook/colcon-argcomplete.bash
