@@ -4,6 +4,7 @@
 
 # The details:
 
+```bash
 echo "Install LAAS package from python3.6"
 
 sudo apt install -y robotpkg-py36-qt5-gepetto-viewer-corba # LAAS 3D robot viewer network client/server.
@@ -50,3 +51,4 @@ echo "export PYTHONPATH=\"/opt/openrobots/lib/python3.6/site-packages:\$PYTHONPA
 echo "export ROS_PACKAGE_PATH=\"/opt/openrobots/share:\$ROS_PACKAGE_PATH\"" >> $setup_bash_file
 
 sudo cp -f $setup_bash_file /opt/openrobots/setup.bash
+```
