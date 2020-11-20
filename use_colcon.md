@@ -6,7 +6,9 @@ See [[ in this wiki | super_build_and_cmake]] and in the [[ official documentati
 
 ## Installation
 
-`pip install -U colcon-common-extensions pytest setuptools`
+```bash
+pip install -U colcon-common-extensions pytest setuptools
+```
 
 ## How to?
 
