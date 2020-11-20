@@ -11,7 +11,7 @@ source python27/bin/activate
 Install a few python packages that are our code base dependencies.
 
 ```
-pip install numpy scipy empy pyyaml rospkg catkin_pkg matplotlib vext.pyqt5 vext.pyqt4 enum opencv-python==4.2.0.32 pybullet
+pip install numpy scipy empy pyyaml rospkg catkin_pkg matplotlib vext.pyqt5 vext.pyqt4 enum opencv-python==4.2.0.32 pybullet xacro
 ```
 
 # TODO
