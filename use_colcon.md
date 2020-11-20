@@ -2,11 +2,11 @@
 
 ## Description
 
-See [[ in this wiki | super_build_and_cmake]] and in the [[ official docuementation | https://colcon.readthedocs.io/en/released/ ]]
+See [[ in this wiki | super_build_and_cmake]] and in the [[ official documentation | https://colcon.readthedocs.io/en/released/ ]]
 
 ## Installation
 
-pip install -U colcon-common-extensions pytest setuptools
+`pip install -U colcon-common-extensions pytest setuptools`
 
 ## How to?
 
