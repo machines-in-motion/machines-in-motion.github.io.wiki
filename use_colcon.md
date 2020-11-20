@@ -46,3 +46,9 @@ In order to activate the colcon-cd and colcon completion functionnalities you ne
 source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 source /usr/share/colcon_cd/function/colcon_cd.sh
 ```
+or 
+```bash
+# colcon
+source /usr/local/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+source /usr/local/share/colcon_cd/function/colcon_cd.sh
+```
