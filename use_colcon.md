@@ -4,6 +4,10 @@
 
 See [[ in this wiki | super_build_and_cmake]] and in the [[ official docuementation | https://colcon.readthedocs.io/en/released/ ]]
 
+## Installation
+
+pip install -U colcon-common-extensions pytest setuptools
+
 ## How to?
 
 In order to build you workspace using colcon you need to go to your workspace root and perform:
