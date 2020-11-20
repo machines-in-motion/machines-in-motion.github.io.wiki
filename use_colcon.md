@@ -41,13 +41,14 @@ firefox /tmp/dependencies_graph.pdf
 
 ## colcon-cd and colcon-argcomplete
 
-In order to activate the colcon-cd and colcon completion functionnalities you need to add these lines in you bashrc:
+In order to activate the colcon-cd and colcon completion functionalities you need to add these lines in you bashrc:
+- debian install
 ```bash
 # colcon
 source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 source /usr/share/colcon_cd/function/colcon_cd.sh
 ```
-or if you installed it with pip:
+- pip install
 ```bash
 # colcon
 source /usr/local/share/colcon_argcomplete/hook/colcon-argcomplete.bash
