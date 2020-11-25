@@ -6,7 +6,7 @@ see [[in this wiki | super_build_and_cmake]] and in the [[ official docuementati
 
 ## Compile catkin with python3
 
-To compile your workspace with python3 instead of python3, run
+To compile your workspace with python3 instead of python2, run
 
 ```
 catkin build --cmake-args -DPYTHON_EXECUTABLE=`which python3`
