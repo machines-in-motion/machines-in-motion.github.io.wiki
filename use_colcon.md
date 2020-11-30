@@ -13,7 +13,7 @@ pip install -U colcon-common-extensions pytest setuptools
 
 ## How to?
 
-In order to build you workspace using colcon you need to go to your workspace root and perform:
+In order to build you workspace using colcon **you need to go to your workspace root** and perform:
 ```bash
 colcon build
 ```
