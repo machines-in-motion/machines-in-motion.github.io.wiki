@@ -17,7 +17,18 @@ In order to build you workspace using colcon **you need to go to your workspace 
 ```bash
 colcon build
 ```
-See `colcon build -h` for how to build just a package selection.
+To build in release mode use
+```bash
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+To build a single package use
+```bash
+colcon build --packages-select <package name>
+```
+
+See `colcon build -h` for more information.
+
 
 To build and run the unit-tests:
 ```bash
