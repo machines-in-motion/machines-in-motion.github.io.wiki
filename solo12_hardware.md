@@ -49,7 +49,13 @@ To load a python script on the control process, run
 $ ros2 run dynamic_graph_manager remote_python_client <your_script>.py 
 ```
 
-Note that the current working directory of the python process is specify by the folder you launched the `dg_main_solo12` application in.
+{{box op="start" cssClass="boxed noteBox"}}
+**Note!**
+
+The current working directory of the python process is specify by the folder you launched the `dg_main_solo12` application in.
+{{box op="end"}}
+
+
 
 # Configuration the setup
 
