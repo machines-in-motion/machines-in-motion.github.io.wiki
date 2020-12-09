@@ -19,5 +19,8 @@
     - Solo12
         - [[Solo12 Simulation|solo12_simulation]]
         - [[Solo12 Hardware|solo12_hardware]]
+    - Bolt
+        - [[Bolt Simulation|bolt_simulation]]
+        - [[Bolt Hardware|bolt_hardware]]
 
 
