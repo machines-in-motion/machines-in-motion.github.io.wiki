@@ -48,3 +48,15 @@ $ ros2 run dynamic_graph_manager remote_python_client <your_script>.py
 ```
 
 Note that the current working directory of the python process is specify by the folder you launched the `dg_main_solo12` application in.
+
+# Configuration the setup
+
+The joint offsets used in the calibration step and the name of the network interface to connect with the robot are specified in the package `robot_properties_solo`. More specifically, you have to edit the file
+
+```
+robot_properties_solo/resource/dynamic_graph_manager/dgm_parameters_solo12.yaml
+```
+
+The interface name for communicating with the robot is specified in `hardware_communication/network_id`. The calibration offsets are specified in `hardware_communication/calibration/index_to_zero_angle`.
+
+You can list the interfaces on your computer using `ifconfig -s`. To calibrate the offset angles, put the robot in the zero position. The offset angles are then the joint positions you read + the offset angles specified in the file.
