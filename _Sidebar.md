@@ -17,6 +17,7 @@
         - [[Building our software stack|building_our_software_stack]]
 - Tutorials
     - Solo12
-        - [[Simulating Solo12|solo12_simulation]]
+        - [[Solo12 Simulation|solo12_simulation]]
+        - [[Solo12 Hardware|solo12_hardware]]
 
 
