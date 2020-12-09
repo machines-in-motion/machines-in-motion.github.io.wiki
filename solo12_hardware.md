@@ -50,7 +50,6 @@ $ ros2 run dynamic_graph_manager remote_python_client <your_script>.py
 ```
 
 **Note:** The current working directory of the python process is specify by the folder you launched the `dg_main_solo12` application in.
-{: .note}
 
 # Configuration the setup
 
