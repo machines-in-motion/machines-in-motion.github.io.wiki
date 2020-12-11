@@ -51,7 +51,7 @@ Here is an example:
 from dask_jobqueue import SLURMCluster
 from dask.distributed import Client
 import itertools
-from your_code import main_exp
+from mycode import main_exp
 
 learning_rate = [1e-3, 1e-4]
 batch_size = [10, 100, 1000]
