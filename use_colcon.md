@@ -65,3 +65,7 @@ source /usr/share/colcon_cd/function/colcon_cd.sh
 source /usr/local/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 source /usr/local/share/colcon_cd/function/colcon_cd.sh
 ```
+
+## Troubleshooting
+### What if colcon seems to find the wrong python version and install pure python packages with the wrong version in site-packages?
+(happened on MacOS): with `pip3 install colcon-core` a hard copy of colcon is put in `/usr/local/bin` which is not updated in case you update your python version. Delete this file, remove colcon and install it again. Check that the python script in `/usr/local/bin/colcon` calls the right version of python
