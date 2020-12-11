@@ -34,15 +34,54 @@ When it asks whether to put Miniconda to your .bashrc, say yes.
 Do you wish the installer to prepend the Miniconda install location
 to PATH in your /home/<netid>/.bashrc ? [yes|no]
 ```
-Then,  Log out and log in again or `source .barshrc`. Conda should be available. You can try `which conda`
+Then, `source .barshrc` and Conda should be available. You can try `which conda`
 
-Learn how to manage conda environments [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
+You can learn how to manage conda environments [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
 
-On Prince cluster, I noticed that `conda activate myenv` needs to be replace by `source actuvate myenv` in slurm scripts.
+On Prince cluster, I noticed that `conda activate myenv` needs to be replace by `source activate myenv` in sbatch files. I need to check if it is still the case for Greene.
 
 ### Launch jobs
-- Slurm Tutorial
-- Link to Dask
+- [ Submitting jobs with sbatch ](https://sites.google.com/a/nyu.edu/nyu-hpc/documentation/prince/batch/submitting-jobs-with-sbatch)
+- If you only want to access a node: `srun --pty /bin/bash` or `srun --gres gpu:1 --pty /bin/bash`. 
+- You can see your jobs with `watch squeue -u <netid>`
+- Dask can be a very usefull toof if you want to run a lot of similar jobs.
+Here is an example
+
+```python
+from dask_jobqueue import SLURMCluster
+from dask.distributed import Client
+import itertools
+from your_code import main_exp
+
+learning_rate = [1e-3, 1e-4]
+Batch_size = [10, 100, 1000]
+
+parallel_args = []
+for (bs, lr) in itertools.product(learning_rate, Batch_size):
+        args = {"lr": lr, "bs":bs}
+        parallel_args.append(args)
+
+env_extra = ['source activate myenv']
+
+if __name__=='__main__':
+        cluster = SLURMCluster(job_extra=['--cpus-per-task=1', '--ntasks-per-node=1'],
+                        cores=1, processes=1,
+                        memory='16GB',
+                        walltime='96:00:00',
+                        interface='ib0',
+                        log_directory='log_dask',
+                        local_directory='log_dask')
+
+
+        n_workers = 4
+        cluster.scale(n_workers)
+        client = Client(cluster)
+        print(client.cluster)
+
+        results = [client.submit(main_exp, args) for args in parallel_args]
+        print(results)
+        print(client.gather(results))
+```
 
 ### Run demo
 
