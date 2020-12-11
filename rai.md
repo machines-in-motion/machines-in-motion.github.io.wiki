@@ -2,6 +2,18 @@
 
 ## Installation (Ubuntu18.04 Python3)
 
+### From source
+
+```
+git clone git@gitlab.is.tue.mpg.de:robotics/treep_robotics.git
+treep --clone amd-robot-plotting-framework
+cd workspace
+colcon build
+```
+you need to source your workspace to use it.
+
+### From pip (under developement)
+
 Ongoing development but theoretically:
 ```
 pip3 install robotics_analysis_interface
