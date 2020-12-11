@@ -4,14 +4,14 @@ You can find NYU's documentation [here](https://sites.google.com/a/nyu.edu/nyu-h
 
 ### Accessing the cluster
 
-If you are connected to the NYU network,you can ssh the cluster directly:
+If you are connected to the NYU network, you can ssh the cluster directly:
 
 
 ```sh
 ssh <NYU_NetID>@greene.hpc.nyu.edu
 ```
  
-Otherwise you need to go through the special gateway server.
+Otherwise, you need to go through the special gateway server.
 
 
 
@@ -38,12 +38,10 @@ to PATH in your /home/<netid>/.bashrc ? [yes|no]
 ```
 Then, `source .barshrc` and Conda should be available. You can try `which conda`.
 
-You can learn how to manage Conda environments [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
-
-On Prince cluster, I noticed that `conda activate myenv` needs to be replace by `source activate myenv` in sbatch files. I need to check if it is still the case for Greene.
+You can learn how to manage Conda environments [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html). On Prince cluster, I noticed that `conda activate myenv` needs to be replace by `source activate myenv` in sbatch files. I need to check if it is still the case for Greene.
 
 ### Launch jobs
-- [ Submitting jobs with sbatch ](https://sites.google.com/a/nyu.edu/nyu-hpc/documentation/prince/batch/submitting-jobs-with-sbatch)
+- [Submitting jobs with sbatch](https://sites.google.com/a/nyu.edu/nyu-hpc/documentation/prince/batch/submitting-jobs-with-sbatch)
 - If you only want to access a node: `srun --pty /bin/bash` or `srun --gres gpu:1 --pty /bin/bash`. 
 - You can see your jobs with `watch squeue -u <netid>`
 - [Dask](https://jobqueue.dask.org/en/latest/generated/dask_jobqueue.SLURMCluster.html) can be a very usefull toof if you want to run a lot of similar jobs.
