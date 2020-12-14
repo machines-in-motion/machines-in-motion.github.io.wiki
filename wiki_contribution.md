@@ -42,9 +42,9 @@ Then link your image by using the github interface.
 
 Table of Contents:
 
-- [Creating a new page](#https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#for-creating-a-new-page)
-- [Editing a page](#editing_page)
-- [Adding images and docs](#adding_images_docs)
-- [Adding a table of content](#adding_table_of_content)
+- [Creating a new page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#for-creating-a-new-page)
+- [Editing a page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#editing-a-page
+- [Adding images and docs](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-images-and-pdfs-and-other-documents)
+- [Adding a table of content](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-a-table-of-content)
 
 ## Thank you for your participation!
