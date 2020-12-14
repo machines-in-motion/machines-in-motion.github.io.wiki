@@ -4,6 +4,26 @@
 
 # The details:
 
+install the ppa:
+```
+# go root
+sudo su
+
+# Add the robotpkg ppa. This contains the LAAS laboratory code base.
+# Typically: pinocchio, dynamic-graph, gepetto-viewer, sot-core, ...
+echo "deb [arch=amd64] http://robotpkg.openrobots.org/wip/packages/debian/pub $(lsb_release -sc) robotpkg" > /etc/apt/sources.list.d/robotpkg-openrobots.list
+echo "deb [arch=amd64] http://robotpkg.openrobots.org/packages/debian/pub $(lsb_release -sc) robotpkg" >> /etc/apt/sources.list.d/robotpkg-openrobots.list
+curl http://robotpkg.openrobots.org/packages/debian/robotpkg.key | sudo apt-key add -
+
+# Update the apt list.
+apt-get -y update --fix-missing
+apt-get -y install -f
+apt-get -y upgrade
+```
+`ctrl+d` (quit root)
+
+Install the actual packages:
+
 ```bash
 echo "Install LAAS package from python3.6"
 
