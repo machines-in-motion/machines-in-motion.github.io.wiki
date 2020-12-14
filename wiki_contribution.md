@@ -2,8 +2,6 @@
 
 ## Please do not hesitate to add or edit entries in this wiki.
 
-<a name="creating_new_page"/>
-
 ## For creating a new page:
 - Click on the `New Page` button
 
@@ -22,12 +20,10 @@
 
 [[pictures/home/side_bar_edition.png]]
 
-<a name="editing_page"/>
 ## Editing a page:
 - Just click on the edit button (the pencil)
 - Click on "Save the page". (**not on new page** ;) )
 
-<a name="adding_images_docs"/>
 ## Adding images and pdfs and other documents:
 
 Clone the wiki locally:
@@ -42,12 +38,11 @@ git push
 Create the folder if necessary ;)
 Then link your image by using the github interface.
 
-<a name="adding_table_of_content"/>
 ## Adding a table of content
 
 Table of Contents:
 
-- [Creating a new page](#creating_new_page
+- [Creating a new page](#https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#for-creating-a-new-page)
 - [Editing a page](#editing_page)
 - [Adding images and docs](#adding_images_docs)
 - [Adding a table of content](#adding_table_of_content)
