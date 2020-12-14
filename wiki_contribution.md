@@ -47,4 +47,6 @@ Table of Contents:
 - [Adding images and docs](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-images-and-pdfs-and-other-documents)
 - [Adding a table of content](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-a-table-of-content)
 
+The link address is obtain by clicking on the icon appearing when you pass your mouse over the title.
+
 ## Thank you for your participation!
