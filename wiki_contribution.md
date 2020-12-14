@@ -3,6 +3,7 @@
 ## Please do not hesitate to add or edit entries in this wiki.
 
 <a name="creating_new_page"/>
+
 ## For creating a new page:
 - Click on the `New Page` button
 
