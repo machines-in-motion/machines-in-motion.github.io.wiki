@@ -1,5 +1,9 @@
-# The user friendly method:
+# Credit
 
+this page is based on:
+https://github.com/machines-in-motion/ubuntu_installation_scripts/blob/master/official/ubuntu_18_04/docker/laas/Dockerfile
+
+# The user friendly method:
 
 
 # The details:
