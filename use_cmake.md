@@ -8,7 +8,7 @@ CMake is a tool to compile c++ code (and other), build a complete project and in
 [Tutorial to create packages](https://cmake.org/cmake/help/latest/guide/importing-exporting/index.html) (this page is very much inspired by it)
 
 # An example for building projects with cmake
-Here we take an example from the project kino-dyn-opt. In this project, we want to do the following:
+Here we take an example from the project kino-dyn-opt (the momentumopt package). In this project, we want to do the following:
 1. Compile some C++ code into a library (a library is just a file containing compiled code such that it can be reused by other programs)
 2. Compile some C++ code into a binary (i.e. a program that can be executed), which depends on the library
 3. Install the binary and library to a desired location
