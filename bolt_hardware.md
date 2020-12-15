@@ -5,7 +5,7 @@ Clone the required repositories and build them
 ```bash
 $ git clone git@gitlab.is.tue.mpg.de:robotics/treep_robotics.git
 $ git clone git@github.com:machines-in-motion/treep_machines_in_motion.git
-$ treep --clone BLMC_ROBOTS
+$ treep --clone BOLT
 $ cd workspace
 
 $ source /opt/ros/dashing/setup.bash
