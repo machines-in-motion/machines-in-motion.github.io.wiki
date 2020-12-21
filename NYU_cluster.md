@@ -36,7 +36,7 @@ When it asks whether to put Miniconda to your .bashrc, say yes.
 Do you wish the installer to prepend the Miniconda install location
 to PATH in your /home/<netid>/.bashrc ? [yes|no]
 ```
-Then, `source .barshrc` and Conda should be available. You can try `which conda`.
+Then, `source .bashrc` and Conda should be available. You can try `conda list`.
 
 You can learn how to manage Conda environments [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html). On Prince cluster, I noticed that `conda activate myenv` needs to be replace by `source activate myenv` in sbatch files. I need to check if it is still the case for Greene.
 
