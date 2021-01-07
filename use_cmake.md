@@ -129,6 +129,40 @@ target_include_directories(
 ```
 We are now done with the library.
 
+### Header only library
+
+This paragraph is a little out of scope of the kino_dyn_opt but extremely relevant for this tutorial so here it is.
+If you have a header only library you can and **must** still create a library (cmake target) in order to ease the usage of your files by others.
+
+As mentioned before we still call the `add_library` method (see for example [yaml_utils](https://github.com/machines-in-motion/yaml_utils/blob/master/CMakeLists.txt#L44)):
+
+```
+# Headers only library.
+add_library(${PROJECT_NAME} INTERFACE)
+```
+Notice here two facts:
+- There are no files included in this library
+- The keyword `INTERFACE` which indicate a header only library.
+
+We still need to give this target the path to the includes:
+```
+# Add the include dependencies
+target_include_directories(
+  ${PROJECT_NAME}
+  INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+            $<INSTALL_INTERFACE:include>)
+```
+And to affect to these include the list of their dependencies.
+As a normal target, if another package uses this library it will automatically depend on these dependencies too.
+This is the reason for creating such targets.
+```
+# Dependencies
+target_link_libraries(${PROJECT_NAME} INTERFACE Eigen3::Eigen)
+target_link_libraries(${PROJECT_NAME} INTERFACE ${YAML_CPP_LIBRARIES})
+```
+
+This was for creating a headers only library and export it.
+
 ### The binary
 This one if much simpler, as it only depends on the library we just defined
 ```cmake
