@@ -45,7 +45,7 @@ The first line sets the minimum version of cmake required. The second line defin
 ```cmake 
 project(momentumopt VERSION 1.0.0)
 ```
-instead. The next lines set cmake variables to tell it that we use C++17 and require this standard (i.e. it will not be possible to compile with a lesser standard). It is often helpful to look up variables to see what they do, e.g. for [CMAKE_CXX_STANDAR](https://cmake.org/cmake/help/latest/variable/CMAKE_CXX_STANDARD.html?highlight=cmake_cxx_standard).
+instead. The next lines set CMake variables to tell it that we use C++17 and require this standard (i.e. it will not be possible to compile with a lesser standard). It is often helpful to look up variables to see what they do, e.g. for [CMAKE_CXX_STANDARD](https://cmake.org/cmake/help/latest/variable/CMAKE_CXX_STANDARD.html?highlight=cmake_cxx_standard).
 
 Then some compilation flags are set for all the targets we will compile in Release mode.
 
