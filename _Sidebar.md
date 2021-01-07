@@ -2,8 +2,11 @@
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
 - Building Code Base
-    - Build tools
-        - [[Super build and CMake, what and why?|super_build_and_cmake]]
+    - [[Build tools introduction|super_build_and_cmake]]
+    - Build chain tutorials
+        - [[Using the super build catkin-tools|use_catkin]]
+        - [[Using the super build colcon|use_colcon]]
+        - [[Chaining ROS1/2 workspaces|chain_ros_workspace]]
         - [[How to create a project with CMake|use_cmake]]
     - Dependencies
         - [[Ubuntu/RT Preempt installation|ubuntu_rt_preempt_installation]]
@@ -14,11 +17,7 @@
     - Our code base
         - [[Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
         - [[Building our software stack|building_our_software_stack]]
-- Tutorials
-    - Build tools
-        - [[Using the super build catkin-tools|use_catkin]]
-        - [[Using the super build colcon|use_colcon]]
-        - [[Chaining ROS1/2 workspaces|chain_ros_workspace]]
+- Robot Tutorials
     - Solo12
         - [[Solo12 Simulation|solo12_simulation]]
         - [[Solo12 Hardware|solo12_hardware]]
