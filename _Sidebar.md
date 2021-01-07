@@ -4,7 +4,7 @@
 - Building Code Base
     - Build tools
         - [[Chaining ROS1/2 workspaces|chain_ros_workspace]]
-        - [[Super Build and CMake modules (ROS 1/2 tools)|super_build_and_cmake]]
+        - [[Super build and CMake, what and why?|super_build_and_cmake]]
         - [[Using the super build catkin-tools|use_catkin]]
         - [[Using the super build colcon|use_colcon]]
         - [[How to create a project with CMake|use_cmake]]
