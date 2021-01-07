@@ -40,9 +40,6 @@ project(momentumopt)
 # specify the C++ 17 standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
-
-# Some additionnal optimization for the code.
-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -funroll-loops -fPIC")
 ```
 The first line sets the minimum version of cmake required. The second line defines the project. It is also possible to define the project with a specific version (useful for more complex builds) by setting 
 ```cmake 
