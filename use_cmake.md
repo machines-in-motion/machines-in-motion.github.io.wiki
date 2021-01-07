@@ -136,7 +136,7 @@ If you have a header only library you can and **must** still create a library (c
 
 As mentioned before we still call the `add_library` method (see for example [yaml_utils](https://github.com/machines-in-motion/yaml_utils/blob/master/CMakeLists.txt#L44)):
 
-```
+```cmake
 # Headers only library.
 add_library(${PROJECT_NAME} INTERFACE)
 ```
@@ -145,7 +145,7 @@ Notice here two facts:
 - The keyword `INTERFACE` which indicate a header only library.
 
 We still need to give this target the path to the includes:
-```
+```cmake
 # Add the include dependencies
 target_include_directories(
   ${PROJECT_NAME}
@@ -155,7 +155,7 @@ target_include_directories(
 And to affect to these include the list of their dependencies.
 As a normal target, if another package uses this library it will automatically depend on these dependencies too.
 This is the reason for creating such targets.
-```
+```cmake
 # Dependencies
 target_link_libraries(${PROJECT_NAME} INTERFACE Eigen3::Eigen)
 target_link_libraries(${PROJECT_NAME} INTERFACE ${YAML_CPP_LIBRARIES})
