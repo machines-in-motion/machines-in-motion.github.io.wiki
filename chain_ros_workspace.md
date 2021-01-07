@@ -40,4 +40,4 @@ The method to chain workspaces is the following:
 - source workspace A: `source workspaceA/install/setup.bash`
 - build workspace B.
 
-One done if one source workspace B, the binaries of workspace A **and** B will be available.
+Once done if one source workspace B, the binaries of workspace A **and** B will be available.
