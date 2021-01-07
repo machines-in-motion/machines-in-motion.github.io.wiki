@@ -257,14 +257,16 @@ add_documentation()
 ```
 
 ## Creating and installing cmake files
-We are almost done, we just need to create cmake files that will help other libraries find ours and use it. To do so we use a function defined in our mpi_cmake_modules (note that without INSTALL_EXPORT, this function would not copy the Target.cmake file / it is useful to omit this when for example installing a library that had no targets, such as a headers only lib). Further if a VERSION was defined in the project, then the function will take care of this (e.g. it will be possible to test the version when calling find_package in another project).
+We are almost done, we just need to create cmake files that will help other libraries find ours and use it. To do so we use a function defined in our mpi_cmake_modules.
+
+**note:** This function installs the ${PROJECT_NAME}Target.cmake file. This file contain the list of the exported target created by the current package. Further if a VERSION was defined in the project, then the function will take care of this (e.g. it will be possible to test the version when calling find_package in another project).
 ```cmake
 #
 # create the cmake package
 #
-generate_cmake_package(INSTALL_EXPORT)
+generate_cmake_package()
 ```
-IMPORTANT, in order for this function to work, we need to have a file called ```Config.cmake.in``` in the root directory. This file defines the dependencies and code needed for the libraries to be used afterwards. In our case it looks like
+**IMPORTANT**, in order for this function to work, we need to have a file called ```Config.cmake.in``` in the root directory. This file defines the dependencies and code needed for the libraries to be used afterwards. In our case it looks like
 ```cmake
 @PACKAGE_INIT@
 
