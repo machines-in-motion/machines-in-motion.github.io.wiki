@@ -233,10 +233,10 @@ target_link_libraries(pymomentum PRIVATE pybind11::module)
 target_link_libraries(pymomentum PRIVATE momentumopt)
 
 # install the bindings
-get_python_install_dir()
-install(TARGETS pymomentum DESTINATION ${PYTHON_INSTALL_DIR})
+get_python_install_dir(python_install_dir)
+install(TARGETS pymomentum DESTINATION ${python_install_dir})
 ```
-Note that ```get_python_install_dir()``` is a macro defined in our mpi_cmake_modules package, it detects Python and figures out where python packages should be installed. In particular it defines the variables ```PYTHON_INSTALL_DIR``` (with respect to our final install directory).
+Note that ```get_python_install_dir(python_install_dir)``` is a macro defined in our mpi_cmake_modules package, it detects Python and figures out where python packages should be installed. In particular it feeds the input variable with the path, hence after calling it this way `get_python_install_dir(banana_split)` the variable `banana_split` will be defined and contain the path where the python module should be installed (with respect to our final install directory).
 
 ## Install Python packages
 In the python directory we have a package we'd like to install (while excluding certain files)
