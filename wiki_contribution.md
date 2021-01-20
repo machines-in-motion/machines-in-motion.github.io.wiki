@@ -1,6 +1,17 @@
 # Adding an entry in the wiki
 
-## Please do not hesitate to add or edit entries in this wiki.
+**Please do not hesitate to add or edit entries in this wiki.**
+
+## Adding a table of content
+
+Table of Contents:
+
+- [Creating a new page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#for-creating-a-new-page)
+- [Editing a page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#editing-a-page)
+- [Adding images and docs](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-images-and-pdfs-and-other-documents)
+- [Adding a table of content](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-a-table-of-content)
+
+The link address is obtain by clicking on the icon appearing when you pass your mouse over the title.
 
 ## For creating a new page:
 - Click on the `New Page` button
@@ -37,16 +48,5 @@ git push
 ```
 Create the folder if necessary ;)
 Then link your image by using the github interface.
-
-## Adding a table of content
-
-Table of Contents:
-
-- [Creating a new page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#for-creating-a-new-page)
-- [Editing a page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#editing-a-page)
-- [Adding images and docs](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-images-and-pdfs-and-other-documents)
-- [Adding a table of content](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-a-table-of-content)
-
-The link address is obtain by clicking on the icon appearing when you pass your mouse over the title.
 
 ## Thank you for your participation!
