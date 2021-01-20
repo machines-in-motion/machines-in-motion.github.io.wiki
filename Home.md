@@ -1,7 +1,7 @@
 ## Welcome to the machines-in-motion wiki!
 
-`![](pictures/logo/mim_logo_black.png | width=100)`
-`![](pictures/home/solo.jpeg | width=100)`
+<img src="pictures/logo/mim_logo_black.png" alt="Lab logo" width="100">
+<img src="pictures/home/solo.jpeg" alt="Solo12 Jumping" width="100">
 
 ### Purpose
 
