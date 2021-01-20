@@ -1,4 +1,4 @@
-# How to chain two ROS 1/2 workspaces?
+# How to chain 2 workspace (catkin or colcon)?
 
 ## Requirements
 
