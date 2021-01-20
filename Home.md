@@ -2,6 +2,10 @@
 
 <img src="pictures/logo/mim_logo_black.png" alt="Lab logo" width="200">
 
+
+***
+
+
 <img src="pictures/home/solo.jpeg" alt="Solo12 Jumping" width="200">
 
 ### Purpose
