@@ -1,8 +1,16 @@
-# Welcome to the machines-in-motion.github.io wiki!
+## Welcome to the machines-in-motion wiki!
+
+
+
+### Purpose
 
 In this wiki we provide information in order to use and build the software stack from LAAS, ODRI and MiM.
 
+### How to use it
+
 See the side bar in order to get the list of available information and pages.
+
+### Contribute
 
 **Please do not hesitate to add or edit entries in this wiki.**
 
