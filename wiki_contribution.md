@@ -6,30 +6,34 @@
 
 Table of Contents:
 
-- [Creating a new page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#for-creating-a-new-page)
-- [Editing a page](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#editing-a-page)
-- [Adding images and docs](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-images-and-pdfs-and-other-documents)
-- [Adding a table of content](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/wiki_contribution#adding-a-table-of-content)
+- [Adding an entry in the wiki](#adding-an-entry-in-the-wiki)
+  - [Adding a table of content](#adding-a-table-of-content)
+  - [For creating a new page:](#for-creating-a-new-page)
+  - [Editing a page:](#editing-a-page)
+  - [Adding images and pdfs and other documents:](#adding-images-and-pdfs-and-other-documents)
+  - [Thank you for your participation!](#thank-you-for-your-participation)
 
-The link address is obtain by clicking on the icon appearing when you pass your mouse over the title.
+This is obtained using vscode extension
+[Markdown all-in-one](https://marketplace.visualstudio.com/items?itemName=AlanWalk.markdown-toc).
 
 ## For creating a new page:
 - Click on the `New Page` button
 
-[[pictures/home/create_new_page.png]]
+[[pictures/contribution/create_new_page.png]]
 
-- Edit the title (markdown file name), it NEEDS to be formatted like this: `my_title_which_is_the_markdown_file_name`)
+- Edit the title (markdown file name), it NEEDS to be formatted like this:
+  `my_title_which_is_the_markdown_file_name`)
 
-[[pictures/home/new_page.png]]
+[[pictures/contribution/new_page.png]]
 
 - Edit the side bar (click on the pen button)
 
-[[pictures/home/side_bar.png]]
+[[pictures/contribution/side_bar.png]]
 
 - Add a link to your new page using a link (see below). While editing the side bar you have plenty of examples for linking your page.
   A link is done like `[[ Some text | my_title_which_is_the_markdown_file_name ]]`
 
-[[pictures/home/side_bar_edition.png]]
+[[pictures/contribution/side_bar_edition.png]]
 
 ## Editing a page:
 - Just click on the edit button (the pencil)

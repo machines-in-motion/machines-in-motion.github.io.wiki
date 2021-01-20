@@ -1,6 +1,7 @@
 ## Welcome to the machines-in-motion wiki!
 
-
+[[pictures/logo/mim_logo_black.png]]
+[[pictures/home/solo.jpeg]]
 
 ### Purpose
 
