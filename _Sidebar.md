@@ -24,5 +24,5 @@
     - Bolt
         - [[Bolt Simulation|bolt_simulation]]
         - [[Bolt Hardware|bolt_hardware]]
-
-
+- Debugging
+    - [[Debugging python bindings over c++|debug_python_bindings]]
