@@ -15,7 +15,7 @@
         - [[Using virtual Python2/3 environments|python_virtual_environment]]
         - [[NYU Cluster|NYU_cluster]]
     - Our code base
-        - [[Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
+        - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
         - [[Building our software stack|building_our_software_stack]]
 - Robot Tutorials
     - Solo12
