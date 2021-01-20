@@ -1,7 +1,7 @@
 ## Welcome to the machines-in-motion wiki!
 
-[[pictures/logo/mim_logo_black.png]]
-[[pictures/home/solo.jpeg]]
+`![](pictures/logo/mim_logo_black.png | width=100)`
+`![](pictures/home/solo.jpeg | width=100)`
 
 ### Purpose
 
