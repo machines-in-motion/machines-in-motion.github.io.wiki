@@ -1,4 +1,4 @@
-# How to chain 2 workspace (catkin or colcon)?
+# How to chain 2 workspace (catkin or colcon)
 
 ## Requirements
 
