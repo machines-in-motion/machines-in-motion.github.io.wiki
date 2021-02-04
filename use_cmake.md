@@ -321,10 +321,10 @@ Note that it uses the file ```momentumoptTargets.cmake``` that we created when c
 
 ## Compiling a dynamic-graph entity as an optionnal dependency.
 
-This paragraph does not concern `momentumopt` but packages that usies the `dynamic-graph`.
+This paragraph does not concern `momentumopt` but packages that uses the `dynamic-graph`.
 In order to use the dynamic graph we provide some cmake macros in `mpi_cmake_modules` that helps the build and installation.
-We provide here an optionnal dependency pattern also for sake of the tutorial.
-It is up to you to use dynamic-graph as an otpional dependency or not in your packages.
+We provide here an optional dependency pattern also for sake of the tutorial.
+It is up to you to use dynamic-graph as an optional dependency or not in your packages.
 
 ```cmake
 
