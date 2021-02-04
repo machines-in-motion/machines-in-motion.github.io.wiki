@@ -250,57 +250,6 @@ install(
   )
 ```
 
-## Compiling a dynamic-graph entity as an optionnal dependency
-
-```cmake
-
-# to be added in the header
-find_package(mpi_cmake_modules QUIET)
-find_package(dynamic-graph QUIET)
-find_package(dynamic-graph-python QUIET)
-
-set(build_dynamic_graph_plugins FALSE)
-if(${mpi_cmake_modules_FOUND} AND
-   ${dynamic-graph_FOUND} AND
-   ${dynamic-graph-python_FOUND})
-  set(build_dynamic_graph_plugins TRUE)
-endif()
-
-# Later in the CMakeLists.txt...
-
-#
-# Entities
-#
-if(${build_dynamic_graph_plugins})
-  # plugin name
-  set(plugin_name my_plugin_name)
-  # Create the library
-  add_library(${plugin_name} SHARED src/dynamic_graph/my_entity_1.cpp
-                                    src/dynamic_graph/my_entity_1.cpp)
-  # Add the include dependencies.
-  target_include_directories(
-    ${plugin_name} PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
-                          $<INSTALL_INTERFACE:include>)
-  # Link the dependencies.
-  target_link_libraries(${plugin_name} dynamic-graph::dynamic-graph)
-  target_link_libraries(${plugin_name}
-                        dynamic-graph-python::dynamic-graph-python)
-  target_link_libraries(${plugin_name} ${PROJECT_NAME}) # main library name is ${PROJECT_NAME}
-  # Install the plugin's python bindings.
-  install_dynamic_graph_plugin_python_bindings(${plugin_name})
-  # Install the plugin.
-  get_dynamic_graph_plugin_install_path(plugin_install_path)
-  install(
-    TARGETS ${plugin_name}
-    EXPORT ${PROJECT_NAME}Targets
-    LIBRARY DESTINATION ${plugin_install_path}
-    ARCHIVE DESTINATION ${plugin_install_path}
-    RUNTIME DESTINATION ${plugin_install_path}
-    INCLUDES
-    DESTINATION include)
-endif()
-```
-
 ## Compiling tests
 Here we add tests using GoogleTest (for C++ tests) and pytest (for Python tests). We only do so if ```BUILD_TESTING``` is set to ```ON``` (enabled by default). We can disable testing when compiling, e.g. ```colcon build --cmake-args -DBUILD_TESTING=OFF```
 ```cmake
@@ -369,6 +318,62 @@ find_dependency(solver_lqr REQUIRED)
 check_required_components(momentumopt)
 ```
 Note that it uses the file ```momentumoptTargets.cmake``` that we created when calling ```install``` on the targets above. We also specify which library is needed in addition to link this library after it is installed, also to forward the correct compile flags.
+
+## Compiling a dynamic-graph entity as an optionnal dependency.
+
+This paragraph does not concern `momentumopt` but packages that usies the `dynamic-graph`.
+In order to use the dynamic graph we provide some cmake macros in `mpi_cmake_modules` that helps the build and installation.
+We provide here an optionnal dependency pattern also for sake of the tutorial.
+It is up to you to use dynamic-graph as an otpional dependency or not in your packages.
+
+```cmake
+
+# to be added in the header
+find_package(mpi_cmake_modules QUIET)
+find_package(dynamic-graph QUIET)
+find_package(dynamic-graph-python QUIET)
+
+set(build_dynamic_graph_plugins FALSE)
+if(${mpi_cmake_modules_FOUND} AND
+   ${dynamic-graph_FOUND} AND
+   ${dynamic-graph-python_FOUND})
+  set(build_dynamic_graph_plugins TRUE)
+endif()
+
+# Later in the CMakeLists.txt...
+
+#
+# Entities
+#
+if(${build_dynamic_graph_plugins})
+  # plugin name
+  set(plugin_name my_plugin_name)
+  # Create the library
+  add_library(${plugin_name} SHARED src/dynamic_graph/my_entity_1.cpp
+                                    src/dynamic_graph/my_entity_1.cpp)
+  # Add the include dependencies.
+  target_include_directories(
+    ${plugin_name} PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+                          $<INSTALL_INTERFACE:include>)
+  # Link the dependencies.
+  target_link_libraries(${plugin_name} dynamic-graph::dynamic-graph)
+  target_link_libraries(${plugin_name}
+                        dynamic-graph-python::dynamic-graph-python)
+  target_link_libraries(${plugin_name} ${PROJECT_NAME}) # main library name is ${PROJECT_NAME}
+  # Install the plugin's python bindings.
+  install_dynamic_graph_plugin_python_bindings(${plugin_name})
+  # Install the plugin.
+  get_dynamic_graph_plugin_install_path(plugin_install_path)
+  install(
+    TARGETS ${plugin_name}
+    EXPORT ${PROJECT_NAME}Targets
+    LIBRARY DESTINATION ${plugin_install_path}
+    ARCHIVE DESTINATION ${plugin_install_path}
+    RUNTIME DESTINATION ${plugin_install_path}
+    INCLUDES
+    DESTINATION include)
+endif()
+```
 
 # Compiling and installing everything
 ## with pure cmake
