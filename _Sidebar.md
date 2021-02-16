@@ -16,7 +16,7 @@
         - [[NYU Cluster|NYU_cluster]]
     - [[Building our software stack|building_our_software_stack]]
 - Our code base
-    - [[Whole body optimal control panner, alias 'kino-dyn-planner'|kino_dyn_planner]]
+    - [[Kinodynamic whole body planner, alias 'kino-dyn-planner'|kino_dyn_planner]]
     - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
 - Robot Tutorials
     - Solo12
