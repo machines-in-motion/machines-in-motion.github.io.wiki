@@ -1,6 +1,9 @@
 - [[Home Page|Home]]
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
+- Our code base
+    - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
+    - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
 - Build our Code Base
     - [[Build tools introduction|super_build_and_cmake]]
     - Build chain tutorials
@@ -15,9 +18,6 @@
         - [[Using virtual Python2/3 environments|python_virtual_environment]]
         - [[NYU Cluster|NYU_cluster]]
     - [[Building our software stack|building_our_software_stack]]
-- Our code base
-    - [[Kinodynamic whole body planner, alias 'kino-dyn-planner'|kino_dyn_planner]]
-    - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
 - Robot Tutorials
     - Solo12
         - [[Solo12 Simulation|solo12_simulation]]
