@@ -7,7 +7,12 @@
 
 ### Purpose
 
-In this wiki we provide information in order to use and build the software stack from LAAS, ODRI and MiM.
+In this wiki we provide information in order to use and build the software stack from the Machines-in-Motion research group.
+
+It's powered by software from the Open-Dynamic Robot Initiative (ODRI) and from the Laboratoire d'Analyse et Architecture Systeme (LAAS).
+
+And notably empowered by the LAAS software Pinocchio:
+https://github.com/stack-of-tasks/pinocchio
 
 ### How to use it
 
