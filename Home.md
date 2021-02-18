@@ -9,11 +9,14 @@
 
 In this wiki we provide information in order to use and build the software stack from the [Machines-in-Motion](https://wp.nyu.edu/machinesinmotion/) research group.
 
-It's powered by software from the [Open-Dynamic Robot Initiative (ODRI)](https://github.com/open-dynamic-robot-initiative/) and from the [Laboratoire d'Analyse et Architecture Systeme (LAAS)](https://www.laas.fr/public/en).
+It's powered by software from:
+- the [Open-Dynamic Robot Initiative (ODRI)](https://github.com/open-dynamic-robot-initiative/)
+- the [Laboratoire d'Analyse et Architecture Systeme (LAAS)](https://www.laas.fr/public/en)
+- the [Institut national de recherche en sciences et technologies du numérique(INRIA)](https://inria.fr/en)
 
 And notably empowered by:
-- the LAAS software Pinocchio: https://github.com/stack-of-tasks/pinocchio
-- and the dynamic-graph from the Stack-of-Tasks framework: https://github.com/stack-of-tasks/dynamic-graph
+- the INRIA software `pinocchio`: https://github.com/stack-of-tasks/pinocchio
+- and the LAAS software `dynamic-graph` from the Stack-of-Tasks framework: https://github.com/stack-of-tasks/dynamic-graph
 
 ### How to use it
 
