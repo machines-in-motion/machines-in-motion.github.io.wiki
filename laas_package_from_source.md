@@ -10,16 +10,15 @@ mv workspace workspace_cp
 treep --clone ALL_LAAS
 mv workspace workspace_laas
 # source only ros
-source /opt/ros/melodic/setup.bash
+source /opt/ros/dashing/setup.bash
 # build
 cd workspace_laas
-catkin config --install -DINSTALL_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=`which python` -DPYTHON_DEB_LAYOUT=ON
-catkin build
+colcon build --merge-install --cmake-args -DINSTALL_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=`which python` -DPYTHON_DEB_LAYOUT=ON
 cd -
 # mv back your own workspace
 mv workspace_cp workspace
 # source the laas worskpace
-source workspace_laas/install/setup.sh
+source workspace_laas/install/setup.bash
 # build your workspace
 ```
 
