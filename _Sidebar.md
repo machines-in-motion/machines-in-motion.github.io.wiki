@@ -18,6 +18,7 @@
         - [[Using virtual Python2/3 environments|python_virtual_environment]]
         - [[NYU Cluster|NYU_cluster]]
     - [[Building our software stack|building_our_software_stack]]
+    - [[Troubleshooting | building_trouble_shooting]]
 - Robot Tutorials
     - Solo12
         - [[Solo12 Simulation|solo12_simulation]]
