@@ -61,4 +61,24 @@ robot_properties_solo/resource/dynamic_graph_manager/dgm_parameters_solo12.yaml
 
 The interface name for communicating with the robot is specified in `hardware_communication/network_id`. The calibration offsets are specified in `hardware_communication/calibration/index_to_zero_angle`.
 
-You can list the interfaces on your computer using `ifconfig -s`. To calibrate the offset angles, put the robot in the zero position. The offset angles are then the joint positions you read + the offset angles specified in the file.
+You can list the interfaces on your computer using `ifconfig -s`. 
+
+# Calibrating the solo12 robot
+
+The steps to update the calibration are as follows:
+
+- Put the robot into zero position
+- Power the robot on
+- Launch the `demo_solo12` example like `./install/blmc_robots/lib/blmc_robots/demo_solo12 enp5s0f1`. This assumes the network communicating with the blmc robot is `enp5s0f1` and that you are in the `workspace` folder
+
+- Press enter to start the calibration once
+
+- The robot might not be properly calibrated. Press the e-stop and move the legs into the zero position. You might use the calibration tools for this
+
+- From the console output, take the entries from the `zero_joint_pos` corresponding to the joint you just calibrated
+
+- Put these values in the `robot_properties_solo/.../dgm_parameters_solo12.yaml` and put the values in the `index_to_zero_angle` entry.
+
+- recompile your workspace
+
+To calibrate the offset angles, put the robot in the zero position. The offset angles are then the joint positions you read + the offset angles specified in the file.
