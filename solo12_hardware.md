@@ -79,6 +79,4 @@ The steps to update the calibration are as follows:
 
 - Put these values in the `robot_properties_solo/.../dgm_parameters_solo12.yaml` and put the values in the `index_to_zero_angle` entry.
 
-- recompile your workspace
-
-To calibrate the offset angles, put the robot in the zero position. The offset angles are then the joint positions you read + the offset angles specified in the file.
+- Recompile your workspace
