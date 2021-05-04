@@ -5,7 +5,7 @@ Clone the required repositories and build them
 ```bash
 $ git clone git@gitlab.is.tue.mpg.de:robotics/treep_robotics.git
 $ git clone git@github.com:machines-in-motion/treep_machines_in_motion.git
-$ treep --clone BLMC_ROBOTS
+$ treep --clone DG_SOLO
 $ cd workspace
 
 $ source /opt/ros/dashing/setup.bash
@@ -51,12 +51,12 @@ $ ros2 run dynamic_graph_manager remote_python_client <your_script>.py
 
 **Note:** The current working directory of the python process is specify by the folder you launched the `dg_main_solo12` application in.
 
-# Configuration the setup
+# Configuration of the setup
 
 The joint offsets used in the calibration step and the name of the network interface to connect with the robot are specified in the package `robot_properties_solo`. More specifically, you have to edit the file
 
 ```
-robot_properties_solo/resource/dynamic_graph_manager/dgm_parameters_solo12.yaml
+robot_properties_solo/src/robot_properties_solo/robot_properties_solo/dynamic_graph_manager/dgm_parameters_solo12.yaml
 ```
 
 The interface name for communicating with the robot is specified in `hardware_communication/network_id`. The calibration offsets are specified in `hardware_communication/calibration/index_to_zero_angle`.
@@ -69,7 +69,7 @@ The steps to update the calibration are as follows:
 
 - Put the robot into zero position
 - Power the robot on
-- Launch the `demo_solo12` example like `./install/blmc_robots/lib/blmc_robots/demo_solo12 enp5s0f1`. This assumes the network communicating with the blmc robot is `enp5s0f1` and that you are in the `workspace` folder
+- Launch the `demo_solo12` example like `./install/solo/lib/blmc_robots/demo_solo12 enp5s0f1`. This assumes the network communicating with the robot is `enp5s0f1` and that you are in the `workspace` folder
 
 - Press enter to start the calibration once
 
