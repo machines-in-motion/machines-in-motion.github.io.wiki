@@ -28,19 +28,7 @@ $ source install/setup.bash
 From the root terminal, launch dynamic graph manager for bolt by running
 
 ```bash
-$ ros2 run dg_bolt dg_main_bolt
-```
-
-To start the dynamic graph process, source the `setup.bash` scripts in a different terminal and run
-
-```bash
-$ ros2 service call /dynamic_graph_manager/start_dynamic_graph  std_srvs/srv/Empty
-```
-
-To run the calibration on the robot, execute in the non-root terminal
-
-```bash
-$ ros2 service call /dynamic_graph_manager/calibrate_joint_position mim_msgs/srv/JointCalibration
+$ ros2 run bolt dg_main_bolt
 ```
 
 To load a python script on the control process, run
@@ -49,7 +37,22 @@ To load a python script on the control process, run
 $ ros2 run dynamic_graph_manager remote_python_client <your_script>.py 
 ```
 
+To run the calibration on the robot, execute in the non-root terminal
+
+```bash
+$ ros2 service call /dynamic_graph_manager/calibrate_joint_position mim_msgs/srv/JointCalibration
+```
+
+To start the dynamic graph process, source the `setup.bash` scripts in a different terminal and run
+
+```bash
+$ ros2 service call /dynamic_graph_manager/start_dynamic_graph  std_srvs/srv/Empty
+```
+
+
 Note that the current working directory of the python process is specify by the folder you launched the `dg_main_bolt` application in.
+
+:warning: Make sure there is not any node running before run your code!
 
 # Configuration the setup
 
