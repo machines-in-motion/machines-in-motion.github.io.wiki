@@ -26,5 +26,7 @@
     - Bolt
         - [[Bolt Simulation|bolt_simulation]]
         - [[Bolt Hardware|bolt_hardware]]
+    - Programming
+        - [[Dynamic Graph Head|dgm_head]]
 - Debugging
     - [[Debugging python bindings over c++|debug_python_bindings]]
