@@ -28,7 +28,7 @@ $ source install/setup.bash
 From the root terminal, launch dynamic graph manager for solo12 by running
 
 ```bash
-$ ros2 run dg_blmc_robots dg_main_solo12
+$ ros2 run solo dg_main_solo12
 ```
 
 To start the dynamic graph process, source the `setup.bash` scripts in a different terminal and run
