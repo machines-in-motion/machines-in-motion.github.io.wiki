@@ -1,8 +1,8 @@
+# **WARNING**: Do not use this on robots other than blmc robots for safety reasons.
+
 # Dynamic Graph Head
 
 This tutorial outlines how to program a robot using dynamic graph manager and what is called dynamic graph head (DGH). With DGH it's possible to write controllers fully in python.
-
-**WARNING**: Do not use this on robots other than blmc robots for safety reasons.
 
 The idea behind DGH is to give the minimal tools for python to talk with the dynamic graph manager control process. Such a minimal example looks like this:
 
