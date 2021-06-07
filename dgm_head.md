@@ -189,7 +189,7 @@ class ViconObject:
 
 For simulating a Solo robot (like Solo8 in the example below), the following code might be useful:
 
-```
+```python
 import numpy as np
 from bullet_utils.env import BulletEnvWithGround
 from robot_properties_solo.solo8wrapper import Solo8Robot
