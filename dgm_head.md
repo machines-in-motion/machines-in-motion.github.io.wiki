@@ -192,7 +192,7 @@ For simulating a Solo robot (like Solo8 in the example below), the following cod
 ```python
 import numpy as np
 from bullet_utils.env import BulletEnvWithGround
-from robot_properties_solo.solo8wrapper import Solo8Robot
+from robot_properties_solo.solo8wrapper import Solo8Config, Solo8Robot
 
 # Create the simulation environment with a ground.
 env = BulletEnvWithGround()
@@ -208,8 +208,8 @@ class SoloSimHead:
         self._robot = robot
         
         # Define the sensor values.
-        self._sensor_joint_positions = np.zeros(12)
-        self._sensor_joint_velocities = np.zeros(12)
+        self._sensor_joint_positions = np.zeros(8)
+        self._sensor_joint_velocities = np.zeros(8)
         self._sensor_slider_positions = np.zeros(4)
         
         self._sensor_slider_positions = np.zeros(4)
