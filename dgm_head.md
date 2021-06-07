@@ -203,12 +203,15 @@ env.add_robot(robot)
 
 # A class to simulate the DG Head with the simulator.
 class SoloSimHead:
-    def __init__(self, robot):
+    def __init__(self, env, robot):
+        self._env = env
         self._robot = robot
         
         # Define the sensor values.
         self._sensor_joint_positions = np.zeros(12)
         self._sensor_joint_velocities = np.zeros(12)
+        self._sensor_slider_positions = np.zeros(4)
+        
         self._sensor_slider_positions = np.zeros(4)
         
         self._sensor_imu_gyroscope = np.zeros(3)
@@ -218,12 +221,15 @@ class SoloSimHead:
         self._sensor__vicon_base_velocity = np.zeros(6)
         
         # Controls.
-        self._control_ctrl_joint_torques = np.zeros(12)
+        self._control_ctrl_joint_torques = np.zeros(8)
         
     def read(self):
         q, dq = self._robot.get_state()
         self._sensor_joint_positions[:] = q[7:]
         self._sensor_joint_velocities[:] = dq[6:]
+        
+        for i, l in enumerate(['a', 'b', 'c', 'd']):
+            self._sensor_slider_positions[i] = robot.get_slider_position(l)
         
         self._sensor_imu_gyroscope[:] = dq[3:6]
         
@@ -245,5 +251,5 @@ class SoloSimHead:
 
 # Instantiate the head class and use it similar to the DG head you get
 # on the real robot.
-head = SoloSimHead(robot)
+head = SoloSimHead(env, robot)
 ```
