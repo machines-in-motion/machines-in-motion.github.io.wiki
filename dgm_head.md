@@ -9,6 +9,8 @@ The idea behind DGH is to give the minimal tools for python to talk with the dyn
 ```python
 import time
 
+from robot_properties_solo.solo8wrapper import Solo8Config
+
 import dynamic_graph_manager_cpp_bindings
 
 # Create the dgm communication to the control process.
