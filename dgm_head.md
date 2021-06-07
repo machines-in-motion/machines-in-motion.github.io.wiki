@@ -184,3 +184,66 @@ class ViconObject:
         """ Sets the current x/y position as zero. """
         self.bias_xy = self.frame.se3_pose[:2].copy()
 ```
+
+## Simulating Solo Robot
+
+For simulating a Solo robot (like Solo8 in the example below), the following code might be useful:
+
+```
+import numpy as np
+from bullet_utils.env import BulletEnvWithGround
+from robot_properties_solo.solo8wrapper import Solo8Robot
+
+# Create the simulation environment with a ground.
+env = BulletEnvWithGround()
+
+# Create a robot instance and add it to the simulation.
+robot = Solo8Robot()
+env.add_robot(robot)
+
+# A class to simulate the DG Head with the simulator.
+class SoloSimHead:
+    def __init__(self, robot):
+        self._robot = robot
+        
+        # Define the sensor values.
+        self._sensor_joint_positions = np.zeros(12)
+        self._sensor_joint_velocities = np.zeros(12)
+        self._sensor_slider_positions = np.zeros(4)
+        
+        self._sensor_imu_gyroscope = np.zeros(3)
+        
+        # Utility for vicon class.
+        self._sensor__vicon_base_position = np.zeros(7)
+        self._sensor__vicon_base_velocity = np.zeros(6)
+        
+        # Controls.
+        self._control_ctrl_joint_torques = np.zeros(12)
+        
+    def read(self):
+        q, dq = self._robot.get_state()
+        self._sensor_joint_positions[:] = q[7:]
+        self._sensor_joint_velocities[:] = dq[6:]
+        
+        self._sensor_imu_gyroscope[:] = dq[3:6]
+        
+        self._sensor__vicon_base_position[:] = q[:7]
+        self._sensor__vicon_base_velocity[:] = dq[:6]
+        
+    def write(self):
+        self._robot.send_joint_command(self._control_ctrl_joint_torques)
+        self._env.step(sleep=False)
+        
+    def get_sensor(self, sensor_name):
+        return self.__dict__['_sensor_' + sensor_name]
+    
+    def set_control(self, control_name, value):
+        self.__dict__['_control_' + control_name][:] = value
+        
+    def reset_state(self, q, dq):
+        self._robot.reset_state(q, dq)
+
+# Instantiate the head class and use it similar to the DG head you get
+# on the real robot.
+head = SoloSimHead(robot)
+```
