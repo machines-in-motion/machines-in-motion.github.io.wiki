@@ -28,10 +28,12 @@ $ source install/setup.bash
 From the root terminal, launch dynamic graph manager for solo12 by running
 
 ```bash
-$ ros2 run solo dg_main_solo12 [dgm_parameters_solo12_nyu.yaml|dgm_parameters_solo12_mpi.yaml]
-```
+# For the setup in New York
+$ ros2 run solo dg_main_solo12 dgm_parameters_solo12_nyu.yaml
 
-where `[dgm_parameters_solo12_nyu.yaml|dgm_parameters_solo12_mpi.yaml]` means to specify either the file for the NYU setup `dgm_parameters_solo12_nyu.yaml` or the MPI setup `dgm_parameters_solo12_mpi.yaml`.
+# For the setup at MPI.
+$ ros2 run solo dg_main_solo12 dgm_parameters_solo12_mpi.yaml
+```
 
 To start the dynamic graph process, source the `setup.bash` scripts in a different terminal and run
 
