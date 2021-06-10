@@ -25,7 +25,7 @@ $ source /opt/openrobots/setup.bash
 $ source install/setup.bash
 ```
 
-From the root terminal, launch dynamic graph manager for solo12 by running
+From the root terminal, launch dynamic graph manager for solo12 by running either of the following commands:
 
 ```bash
 # For the setup in New York
