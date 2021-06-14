@@ -71,7 +71,7 @@ You can list the interfaces on your computer using `ifconfig -s`.
 
 The steps to update the calibration are as follows:
 
-- Put the robot into zero position
+- Put the robot close to zero position
 - Power the robot on
 - Launch the `demo_solo12` example like `./install/solo/lib/blmc_robots/demo_solo12 enp5s0f1`. This assumes the network communicating with the robot is `enp5s0f1` and that you are in the `workspace` folder
 
