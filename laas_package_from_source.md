@@ -13,7 +13,7 @@ mv workspace workspace_laas
 source /opt/ros/dashing/setup.bash
 # build
 cd workspace_laas
-colcon build --merge-install --cmake-args -DINSTALL_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=`which python` -DPYTHON_DEB_LAYOUT=ON
+colcon build --merge-install --cmake-args -DINSTALL_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=`which python`
 cd -
 # mv back your own workspace
 mv workspace_cp workspace
