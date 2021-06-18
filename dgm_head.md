@@ -16,6 +16,8 @@ import dynamic_graph_manager_cpp_bindings
 # Create the dgm communication to the control process.
 head = dynamic_graph_manager_cpp_bindings.DGMHead(Solo8Config.dgm_yaml_path)
 
+# Get a reference to the joint velocities.
+joint_velocities = head.get_sensor('joint_velocities')
 
 D = 0.05
 dt = 0.001
@@ -32,9 +34,6 @@ while (do_control):
 
         ###
         # A very simple example D controller.
-
-        # Read the joint velocities.
-        joint_velocities = head.get_sensor('joint_velocities')
 
         # Set the joint torques.
         tau = -D * joint_velocities
