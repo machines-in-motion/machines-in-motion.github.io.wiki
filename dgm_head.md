@@ -8,9 +8,7 @@ The idea behind DGH is to give the minimal tools for python to talk with the dyn
 
 ```python
 import time
-
 from robot_properties_solo.solo8wrapper import Solo8Config
-
 import dynamic_graph_manager_cpp_bindings
 
 # Create the dgm communication to the control process.
@@ -24,7 +22,7 @@ dt = 0.001
 next_time = time.time() + dt
 
 # In your control loop:
-while (do_control):
+while (True):
     if time.time() >= next_time:
         next_time += dt
 
@@ -33,9 +31,7 @@ while (do_control):
         head.read()
 
         ###
-        # A very simple example D controller.
-
-        # Set the joint torques.
+        # Compute joint torques using D controller.
         tau = -D * joint_velocities
         head.set_control('ctrl_joint_torques', tau)
 
