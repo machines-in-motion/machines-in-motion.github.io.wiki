@@ -8,7 +8,7 @@ $ treep --clone DG_NYU_FINGER
 $ cd workspace
 ```
 
-__[NOTE__: At the point of writing you have to checkout the devel branch for the dynamic_graph_manager repo manually:
+__[NOTE__: At the point of writing you have to checkout the devel branch for the `dynamic_graph_manager` repo manually:
 
 ```bash
 $ cd src/dynamic_graph_manager
@@ -89,6 +89,8 @@ workspace/src/robot_properties_nyu_finger/src/robot_properties_nyu_finger/resour
 The interface name for communicating with the robot is specified in `hardware_communication/network_id`. The calibration offsets are specified in `hardware_communication/calibration/index_to_zero_angle`.
 
 You can list the interfaces on your computer using `ifconfig -s`.
+
+Whenever you change the configuration file, make sure to rebuild your workspace.
 
 # Calibrating the nyu_finger robot
 
