@@ -7,7 +7,6 @@
 - Build our Code Base
     - [[Build tools introduction|super_build_and_cmake]]
     - Build chain tutorials
-        - [[Using the super build catkin-tools|use_catkin]]
         - [[Using the super build colcon|use_colcon]]
         - [[How to chain 2 workspace (catkin or colcon)|chain_ros_workspace]]
         - [[How to create a project with CMake|use_cmake]]
