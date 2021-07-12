@@ -73,15 +73,15 @@ The steps to update the calibration are as follows:
 
 - Put the robot close to zero position
 - Power the robot on
-- Launch the `demo_solo12` example like `.install/solo/lib/solo/demo_solo12 enp5s0f1`. This assumes the network communicating with the robot is `enp5s0f1` and that you are in the `workspace` folder
+- Launch the `solo12_hardware_calibration` example like `./install/solo/lib/solo/solo12_hardware_calibration enp5s0f1`. This assumes the network communicating with the robot is `enp5s0f1` and that you are in the `workspace` folder
 
 - Press `Enter` to start the calibration
 
-- The robot might not be properly calibrated. Press the e-stop and move the legs into the zero position. You might use the calibration tools for this
+- The robot might not be properly calibrated. Move the legs into the zero position. You might use the calibration tools for this
 
 - From the console output, take the entries from the `zero_joint_pos` corresponding to the joint you just calibrated
 
-- Put these values in the `src/robot_properties_solo/robot_properties_solo/dynamic_graph_manager/dgm_parameters_solo12.yaml` and put the values in the `index_to_zero_angle` entry.
+- Put these values in the `src/robot_properties_solo/src/robot_properties_solo/robot_properties_solo/dynamic_graph_manager/dgm_parameters_solo12.yaml` and put the values in the `index_to_zero_angle` entry. This assumes you are in the `workspace` folder
 
 - Recompile your workspace
 
