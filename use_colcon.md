@@ -65,6 +65,16 @@ source /usr/share/colcon_cd/function/colcon_cd.sh
 source /usr/local/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 source /usr/local/share/colcon_cd/function/colcon_cd.sh
 ```
+## Pybind11
+Pybind11 API evolves quickly and sometimes is not super robust, so we decided to stick to some releases.
+The build time can be drastically minimized by removing the unit-test build from pybind11:
+
+```
+colcon build --cmake-args \
+          -DCMAKE_BUILD_TYPE=$BUILD_TYPE # debug/release \
+          -DPYBIND11_TEST=OFF # remove only the unit-test from pybind11\
+          -DBUILD_TESTING=OFF # remove all unit-test build, use with caution!!!
+```
 
 ## Troubleshooting
 ### What if colcon seems to find the wrong python version and install pure python packages with the wrong version in site-packages?
