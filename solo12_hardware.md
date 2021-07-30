@@ -72,8 +72,10 @@ You can list the interfaces on your computer using `ifconfig -s`.
 The steps to update the calibration are as follows:
 
 - Put the robot close to zero position
+
 - Power the robot on
-- Launch the `solo12_hardware_calibration` example like `./install/solo/lib/solo/solo12_hardware_calibration enp5s0f1`. This assumes the network communicating with the robot is `enp5s0f1` and that you are in the `workspace` folder
+
+- Launch the `solo12_hardware_calibration` example like `./install/solo/lib/solo/solo12_hardware_calibration enp5s0f1` from a root terminal. This assumes the network communicating with the robot is `enp5s0f1` and that you are in the `workspace` folder
 
 - Press `Enter` to start the calibration
 
