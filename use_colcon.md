@@ -74,6 +74,9 @@ colcon build --cmake-args \
           -DCMAKE_BUILD_TYPE=$BUILD_TYPE # debug/release \
           -DPYBIND11_TEST=OFF # remove only the unit-test from pybind11\
           -DBUILD_TESTING=OFF # remove all unit-test build, use with caution!!!
+
+# One-liner
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
 ```
 
 ## Troubleshooting
