@@ -70,3 +70,5 @@ If you want to have an interactive prompt from `ipython`, it's necessary to run 
 
 For managing different controllers, running the controller on a separate thread and doing data logging, you can use the [`ThreadHead`](https://github.com/machines-in-motion/dynamic_graph_head/blob/main/src/dynamic_graph_head/thread_head.py#L24) implemented in the [`dynamic_graph_head`](https://github.com/machines-in-motion/dynamic_graph_head) repo.
 
+
+
