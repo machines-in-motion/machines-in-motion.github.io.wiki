@@ -190,7 +190,7 @@ The data logging tool in `ThreadHead` always logs the current active controller 
 
 In the examples so far, we specified the control frequency at 1000 Hz. However, it is possible to run at a lower control frequency like 500 Hz easily by switching the first argument `dt` to the `ThreadHead` constructor:
 
-```
+```python
 thread_head = ThreadHead(
     0.002, # Run controller at 500 Hz.
     hold_pd_controller, # Safety controller
