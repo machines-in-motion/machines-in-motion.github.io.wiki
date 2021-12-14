@@ -60,7 +60,7 @@ Steps to start a script might look like this then:
 $ sudo -s # Stay root user
 $ source ~/workspace/install/setup.bash
 $ source /opt/openrobots/setup.bash
-$ ipython
+$ taskset 0x10 ipython # Start the ipython terminal and pin it to CPU #4
 # From within ipython, run your script then using `run your_script.py`
 ```
 
@@ -202,4 +202,45 @@ thread_head = ThreadHead(
 
 **Note:** At the point of writing, the data storage does not take the `dt` into account / no timing information is saved. Especially, when plotting the data using the plotting tool, the data is displayed on the time/x-axis as if it was recorded with 1000 Hz.
 
+## Using Vicon
 
+The use of Vicon is supported in `ThreadHead` by defining a vicon object in the utils section of the constructor. This will cause the vicon data to be read before the controller runs in the main control loop.
+
+In simulation, the Vicon support is defined as follows:
+
+```python
+from dynamic_graph_head import SimVicon
+
+head = SimHead(robot, vicon_name='solo12')
+
+thread_head = ThreadHead(
+    0.001, # dt.
+    hold_pd_controller,
+    head, # Heads to read / write from.
+    [     # Utils.
+        ('vicon', SimVicon(['solo12/solo12']))
+    ], 
+    bullet_env # Environment to step.
+)
+```
+
+Note how the vicon name matches in the `SimHead` definition to the on in the `SimVicon` construction. On the real robot, the vicion is constructed like this:
+
+```python
+from dynamic_graph_head import Vicon
+
+thread_head = ThreadHead(
+    0.001, # dt.
+    hold_pd_controller,
+    head, # Heads to read / write from.
+    [     # Utils.
+        ('vicon', Vicon('172.24.117.119:801', ['solo12/solo12']))
+    ]
+)
+```
+
+The constructed vicon object is then available from `thread_head.vicon` either from the terminal or when warmup/running the controller.
+
+## Timing information
+
+It is important that the controller runs in the given dt time budget. To check for the time it takes to run the utils, data logging and main controller, you can use the build in `thread_head.plot_timing()` method.
