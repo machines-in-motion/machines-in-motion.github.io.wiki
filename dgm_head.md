@@ -64,11 +64,125 @@ $ ipython
 # From within ipython, run your script then using `run your_script.py`
 ```
 
-## Putting the control in a thread
+## Putting the control in a thread - ThreadHead
 
 If you want to have an interactive prompt from `ipython`, it's necessary to run the controller off the main thread in a different thread.
 
-For managing different controllers, running the controller on a separate thread and doing data logging, you can use the [`ThreadHead`](https://github.com/machines-in-motion/dynamic_graph_head/blob/main/src/dynamic_graph_head/thread_head.py#L24) implemented in the [`dynamic_graph_head`](https://github.com/machines-in-motion/dynamic_graph_head) repo.
+For managing different controllers, running the controller on a separate thread and doing data logging, you can use the [`ThreadHead`](https://github.com/machines-in-motion/dynamic_graph_head/blob/main/src/dynamic_graph_head/thread_head.py#L24) implemented in the [`dynamic_graph_head`](https://github.com/machines-in-motion/dynamic_graph_head) repo. One of the benefits of using the thread_head infrastructure is also that switching from simulation to the real robot is easy.
+
+An example to run a PD controller, which holds the current position, is given below (taken from here](https://github.com/machines-in-motion/dynamic_graph_head/blob/main/examples/solo12_real_pd.py)):
+
+```python
+import numpy as np
+
+from dynamic_graph_head import ThreadHead, HoldPDController
+
+import time
+
+import dynamic_graph_manager_cpp_bindings
+from robot_properties_solo.solo12wrapper import Solo12Config
+
+print("Finished imports")
+
+###
+# Create the dgm communication and instantiate the controllers.
+head = dynamic_graph_manager_cpp_bindings.DGMHead(Solo12Config.dgm_yaml_path)
+
+head.read()
+print(head.get_sensor('slider_positions'))
+
+# Create the controllers.
+hold_pd_controller = HoldPDController(head, 3., 0.05, with_sliders=True)
+
+thread_head = ThreadHead(
+    0.001, # Run controller at 1000 Hz.
+    hold_pd_controller, # Safety controller
+    head,
+    []
+)
+
+# Start the parallel processing.
+thread_head.start()
+
+print("Finished controller setup")
+```
+
+To change the setup to run in simulation, you need to change the way the `head` and `thread_head` is constructed.
+
+```python
+from bullet_utils.env import BulletEnvWithGround
+from robot_properties_solo.solo12wrapper import Solo12Robot, Solo12Config
+
+from dynamic_graph_head import ThreadHead, SimHead, SimVicon, HoldPDController
+
+# Simulated robot.
+bullet_env = BulletEnvWithGround()
+
+robot = Solo12Robot()
+bullet_env.add_robot(robot)
+
+# Head for the simulated robot.
+head = SimHead(robot, vicon_name='solo12')
+
+thread_head = ThreadHead(
+    0.001, # Run controller at 1000 Hz.
+    hold_pd_controller, # Safety controller
+    head,
+    [],
+    bullet_env # Environment to step.
+)
+```
+
+The main change here is that the `head` object is now constructed from a `SimHead`. The `SimHead` talks to the simulator to read and write values. In addition, we need to pass the `bullet_env` to the `ThreadHead` constructor. This causes the simulation to step whenever the control is stepping.
+
+## Writing a controller for ThreadHead
+
+In the examples so far we used the `HoldPDController`. This is a controller provided by the Dynamic Graph Head implementation. It is possible to write custom controllers. Such controllers must have two methods - a `warmup` and `run` method. The simplest controller sending only zero torques would be defined as this:
+
+```
+class ZeroTorquesController:
+    def __init__(self, head):
+        self.head = head
+
+        # Zero the commands.
+        self.tau = np.zeros_like(head.get_sensor("joint_positions"))
+
+    def warmup(self, thread_head):
+        pass
+
+    def run(self, thread_head):
+        self.head.set_control("ctrl_joint_torques", self.tau)
+```
+
+and we instantiate and use this controller as follows:
+
+```python
+# [...]
+
+zero_ctrl = ZeroTorquesController(head)
+
+# [...]
+
+thread_head.swich_controllers(zero_ctrl)
+```
+
+Where the last command showed how to switch from one controller to the next one using the `thread_head.swich_controllers` method.
+
+When are the methods `warmup` and `run` called? The `warmup` method gets called whenever the thread_head is switching to the current controller. In the `HoldPDController` we use the `warmup` method for instance to make a copy of the current joint positions to hold while the controller is running. Another common example for the `warmup` method is when using it with a motion capturing system like Vicon. There, when activating the controller, you often want to use the current position as zero position (bias the vicon).
+
+The `run` method is called during each control cycle. This is where the actual control of the controller is happening. The `run` method should consume the sensor values from the `head` object and then set the controls on the `head` object as well.
+
+## Safety controller
+
+When constructing the `ThreadHead` object, we are passing a safety controller as second argument. This safety controller is the default controller when no other controller gets applied (it runs when the robot gets started). In addition, whenever there is a python exception detected during calling `warmup` or `run` of the controller, the `ThreadHead` infrastructure automatically switches to the safety controller. This ensures that there is always a controller running.
+
+## Data logging
+
+The ThreadHead object comes with a build in data logging functionality. This functionality allows to record data from the current running controller and store the data to disk. In particular, the ThreadHead writes data in the Machines In Motion Data Storage format (.mds). Using the python tools from the Machines in Motion Data Utils, the format can be either [read from Python](https://github.com/machines-in-motion/mim_data_utils/blob/main/examples/data_converter.ipynb) or visualized using the data log viewer [here](https://machines-in-motion.github.io/mim_data_utils/) (at the point of writing only works on Chrome).
+
+The way to start the data logging is by calling the `thread_head.start_logging()`. This will log by default for 30 seconds to a filename based on the start time of the logging. To stop the logging before the 30 seconds are over, you can call the `thread_head.stop_logging()` method. Alternatively, you can provide a shorter logging duration to the `thread_head.start_logging(5)` method, where the example here logs the data for `5` seconds.
+
+The data logging tool in `ThreadHead` always logs the current active controller (the one you switched to via `thread_head.switch_controllers`). The logging works as follows: When calling `thread_head.start_logging()`, `ThreadHead` loops over all the fields on the current controller and checks if the attribute contains an integer, floating point number of an `np.array` vector. If that's the case, these attributes are stored after each call to `run` (so at each control cycle).
 
 
 
