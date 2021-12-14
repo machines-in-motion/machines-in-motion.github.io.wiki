@@ -139,7 +139,7 @@ The main change here is that the `head` object is now constructed from a `SimHea
 
 In the examples so far we used the `HoldPDController`. This is a controller provided by the Dynamic Graph Head implementation. It is possible to write custom controllers. Such controllers must have two methods - a `warmup` and `run` method. The simplest controller sending only zero torques would be defined as this:
 
-```
+```python
 class ZeroTorquesController:
     def __init__(self, head):
         self.head = head
