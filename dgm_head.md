@@ -184,5 +184,7 @@ The way to start the data logging is by calling the `thread_head.start_logging()
 
 The data logging tool in `ThreadHead` always logs the current active controller (the one you switched to via `thread_head.switch_controllers`). The logging works as follows: When calling `thread_head.start_logging()`, `ThreadHead` loops over all the fields on the current controller and checks if the attribute contains an integer, floating point number of an `np.array` vector. If that's the case, these attributes are stored after each call to `run` (so at each control cycle).
 
+**Common mistake:** A common mistake is to start the data logging and switching directly to another controller on the command line. The idea is to catch all the output from the controller. As it turns out, this is not a good idea. When switching the controller and if data logging is happening, `ThreadHead` will terminate the data logging. Therefore, the correct way to switch to the new controller and start logging right away is to switch to the new controller first and then start the data logging.
+
 
 
