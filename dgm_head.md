@@ -186,5 +186,20 @@ The data logging tool in `ThreadHead` always logs the current active controller 
 
 **Common mistake:** A common mistake is to start the data logging and switching directly to another controller on the command line. The idea is to catch all the output from the controller. As it turns out, this is not a good idea. When switching the controller and if data logging is happening, `ThreadHead` will terminate the data logging. Therefore, the correct way to switch to the new controller and start logging right away is to switch to the new controller first and then start the data logging.
 
+## Running at lower control frequencies
+
+In the examples so far, we specified the control frequency at 1000 Hz. However, it is possible to run at a lower control frequency like 500 Hz easily by switching the first argument `dt` to the `ThreadHead` constructor:
+
+```
+thread_head = ThreadHead(
+    0.002, # Run controller at 500 Hz.
+    hold_pd_controller, # Safety controller
+    head,
+    [],
+    bullet_env # Environment to step.
+)
+```
+
+**Note:** At the point of writing, the data storage does not take the `dt` into account / no timing information is saved. Especially, when plotting the data using the plotting tool, the data is displayed on the time/x-axis as if it was recorded with 1000 Hz.
 
 
