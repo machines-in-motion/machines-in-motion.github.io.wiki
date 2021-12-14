@@ -243,4 +243,29 @@ The constructed vicon object is then available from `thread_head.vicon` either f
 
 ## Timing information
 
-It is important that the controller runs in the given dt time budget. To check for the time it takes to run the utils, data logging and main controller, you can use the build in `thread_head.plot_timing()` method.
+It is important to check if the  controller and `ThreadHead` infrastructure runs in the given `dt` time budget. To check for the time it takes to run the utils, main controller and data logging, you can use the build in `thread_head.plot_timing()` method.
+
+## Using multiple robots with ThreadHead
+
+Out of the box ThreadHead supports controlling multiple robots at once. The idea is that each robot maps to a `head` object. It is then possible to run either a single controller that controls all `head`s/robots at the same time or to write one controller per robot.
+
+For the simulation case, instantiating the `ThreadHead` would look like this then:
+
+```python
+head0 = SimHead(robot0)
+head1 = SimHead(robot1)
+
+hold_ctrl0 = HoldPDController(head0, 3., 0.05, with_sliders=True)
+hold_ctrl1 = HoldPDController(head1, 3., 0.05, with_sliders=True)
+
+thread_head = ThreadHead(
+    0.001, # dt.
+    [hold_ctrl0, hold_ctrl1],
+    [head0, head1], # Heads to read / write from.
+    [], 
+    bullet_env # Environment to step.
+)
+```
+
+Note how we pass two controllers for the safety controller and two heads to update from to the `ThreadHead` constructor.
+
