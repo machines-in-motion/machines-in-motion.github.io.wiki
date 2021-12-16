@@ -48,7 +48,14 @@ At the point of writing, the blmc main DG application has to be started as root 
 
 Steps to start a script might look like this then:
 
-1. In a first terminal, start the main dgm program for your robot
+1. In a first terminal, start the main dgm program for your robot, for example solo12 setup in new york
+```bash
+$ sudo -s # Stay root user
+$ source ~/workspace/install/setup.bash
+$ source /opt/openrobots/setup.bash
+# For the setup in New York
+$ ros2 run solo dg_main_solo12 dgm_parameters_solo12_nyu.yaml
+```
 
 2. Run calibration or other setup procedures.
 
