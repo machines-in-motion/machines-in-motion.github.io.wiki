@@ -59,6 +59,10 @@ $ ros2 run solo dg_main_solo12 dgm_parameters_solo12_nyu.yaml
 
 2. Run calibration or other setup procedures.
 
+```bash 
+$ ros2 service call /dynamic_graph_manager/calibrate_joint_position mim_msgs/srv/JointCalibration
+```
+
 3. **Do not start the DG process.** This is as only one control process should be active at a single time and we intend to use DGH
 
 4. In a new terminal, do the following
