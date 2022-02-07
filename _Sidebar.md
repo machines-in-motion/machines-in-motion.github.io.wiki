@@ -26,6 +26,7 @@
         - [[Bolt Hardware|bolt_hardware]]
     - NYUFinger
         - [[NYUFinger Hardware|nyu_finger_hardware]]
+        - [[NYU Finger setup| nyu finger]]
     - Programming
         - [[Dynamic Graph Head|dgm_head]]
 - Debugging
