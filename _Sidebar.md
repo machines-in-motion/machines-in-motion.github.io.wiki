@@ -27,6 +27,8 @@
     - NYUFinger
         - [[NYUFinger Hardware|nyu_finger_hardware]]
         - [[NYU Finger setup| nyu finger]]
+    - Kuka
+        - [[Kuka setup]]
     - Programming
         - [[Dynamic Graph Head|dgm_head]]
 - Debugging
