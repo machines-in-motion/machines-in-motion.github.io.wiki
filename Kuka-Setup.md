@@ -12,8 +12,9 @@ sudo apt install libcereal-dev libedit-dev doxygen
 ```colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF```
 
 ## One Time Setups for Kuka communication 
+
 1. Ensure that the Ethernet port from the Kuka box is connected to your PC
-2. Add yourself to the real_time user group
+2. Add yourself to the realtime user group
 3. Run ```sudo chown {username} /dev/cpu_dma_latency```. Refer to the NYU MIM wiki for more info
 4. Configure the Ethernet port following the instructions on the NYU MIM Wiki
 
