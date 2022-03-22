@@ -6,8 +6,7 @@ pip3 install breathe
 sudo apt install libcereal-dev libedit-dev doxygen
 ```
 2. create a directory devel and clone the treep_machines_in_motion package
-3. treep --clone DG_KUKA (to be setup) 
-   (kuka, kuka drivers, dynamic_graph_manager, dynamic_graph_manager dependencies, dynamic graph head, robot_properties_kuka)
+3. `treep --clone DG_KUKA` (clones kuka, kuka drivers, dynamic_graph_manager, dynamic_graph_manager dependencies, dynamic graph head, robot_properties_kuka)
 4. Turn off ROS in the CMake file in Dynamic graph Manager 
 5. build the workspace in release mode 
 ```colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF```
