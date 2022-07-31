@@ -40,7 +40,7 @@ To start the dynamic graph process, source the `setup.bash` scripts in a differe
 $ ros2 service call /dynamic_graph_manager/start_dynamic_graph  std_srvs/srv/Empty
 ```
 
-To run the calibration on the robot, execute in the non-root terminal
+To run the calibration on the robot, execute in the root terminal
 
 ```bash
 $ ros2 service call /dynamic_graph_manager/calibrate_joint_position mim_msgs/srv/JointCalibration
