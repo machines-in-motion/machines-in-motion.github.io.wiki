@@ -10,7 +10,7 @@ $ cd workspace
 $ source /opt/ros/dashing/setup.bash
 $ source /opt/openrobots/setup.bash
 
-$ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+$ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
 
 $ source install/setup.bash
 ```
