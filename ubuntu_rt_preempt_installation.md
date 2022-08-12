@@ -19,7 +19,9 @@ sudo bash enable_kernel_sources.sh
 sudo bash install_rt_preempt_kernel.sh
 ```
 
-At some point, you will be ask to edit the config file, follow the instruction written [here](https://github.com/machines-in-motion/ubuntu_installation_scripts/blob/f0970e3c374f35584ad32400150e25af7e7da536/rt-preempt/ubuntu20.04/install_rt_preempt_kernel.sh#L51).
+You will be asked if you want to keep the local configuration, press Enter to continue.
+After this, you will be asked to edit the config file, follow the instruction written [here](https://github.com/machines-in-motion/ubuntu_installation_scripts/blob/f0970e3c374f35584ad32400150e25af7e7da536/rt-preempt/ubuntu20.04/install_rt_preempt_kernel.sh#L51).
+Save your changes to the ".config" file (default name) and exit the prompt.
 
 If for some reason, the kernel does not build, check if the following two lines edited the config file correctly:
 ```bash
