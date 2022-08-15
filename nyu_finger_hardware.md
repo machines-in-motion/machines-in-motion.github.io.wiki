@@ -1,3 +1,12 @@
+# Installing dependencies 
+Make sure you have setup the official Ubuntu image and installed the realtime rt-preempt kernel as instructed [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/ubuntu_rt_preempt_installation).
+Additionally, you will need to install Cereal and Doxygen
+
+```bash
+$ sudo apt update
+$ sudo apt install libcereal-dev doxygen
+```
+
 # Launching the hardware
 
 Clone the required repositories:
