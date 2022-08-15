@@ -8,7 +8,7 @@
 cd official
 sudo ./setup_ubuntu
 # possible arguments are displayed, for example
-sudo ./setup_ubuntu install core`
+sudo ./setup_ubuntu install core
 ```
 
 # Installation of the rt-preempt patch
