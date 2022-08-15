@@ -30,7 +30,7 @@ __].__
 and build them:
 
 ```bash
-$ source /opt/ros/dashing/setup.bash
+$ source /opt/ros/foxy/setup.bash
 $ source /opt/openrobots/setup.bash
 
 $ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
@@ -38,17 +38,17 @@ $ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 $ source install/setup.bash
 ```
 
-To launch the hardware process for nyu_finger you need to be root. This is as the master-board-sdk requires root access for RAW network traffic. You can switch to root on your terminal using
+To launch the hardware process for nyu_finger you need to be root. This is as the master-board SDK requires root access for RAW network traffic. You can switch to root on your terminal using
 
 ```bash
 # Making shell a root-shell
 $ sudo -s
-$ source /opt/ros/dashing/setup.bash
+$ source /opt/ros/foxy/setup.bash
 $ source /opt/openrobots/setup.bash
 $ source install/setup.bash
 ```
 
-From the root terminal, launch the hardware process for nyu_finger by running the following commands:
+From the root terminal, launch the hardware process for NYU Finger by running the following commands:
 
 ```bash
 $ cd src/nyu_finger/demos/
@@ -57,14 +57,14 @@ $ ipython
 $ run nyu_finger_hwp.py
 ```
 
-This runs the file `src/nyu_finger/demos/nyu_finger_hwp.py`, which 1) creates a hardware process for the nyu_finger using the `dgm_parameters_nyu_finger.yaml` file and 2) runs the calibration procedure after pressing the enter key at startup.
+This runs the file `src/nyu_finger/demos/nyu_finger_hwp.py`, which 1) creates a hardware process for the NYU Finger using the `dgm_parameters_nyu_finger.yaml` file and 2) runs the calibration procedure after pressing the enter key at startup.
 
 To start a controller, create a new shell (while keeping the previous one running) and make it a root shell (see above). Then from within the new root-shell, you can run dynamic graph head control code. For instance, to run the example PD to hold the position, run
 
 ```bash
 # Making shell a root-shell
 $ sudo -s
-$ source /opt/ros/dashing/setup.bash
+$ source /opt/ros/foxy/setup.bash
 $ source /opt/openrobots/setup.bash
 $ source install/setup.bash
 
