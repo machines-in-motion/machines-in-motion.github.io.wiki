@@ -25,7 +25,7 @@
     - Bolt
         - [[Bolt Hardware|bolt_hardware]]
     - NYUFinger
-        - [[NYUFinger Hardware|nyu_finger_hardware]]
+        - [[NYU Finger Hardware|nyu_finger_hardware]]
         - [[NYU Finger setup| nyu finger]]
     - Kuka
         - [[Kuka setup]]
