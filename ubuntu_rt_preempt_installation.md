@@ -5,17 +5,32 @@ Git clone the [Ubuntu installation scripts repo](https://github.com/machines-in-
 ```bash
 cd official
 sudo ./setup_ubuntu
-# possible arguments are displayed, for example
+# possible arguments are displayed, for example, installing all dependencies and tools via
 sudo ./setup_ubuntu install all
 ```
 
 # Installation of the rt-preempt patch
 
+First, check your Ubuntu kernel version
 ```bash
-cd rt-preempt/ubuntu----/
-sudo bash enable_kernel_sources.sh
-sudo bash install_rt_preempt_kernel.sh
+uname -r
 ```
+Then, go to the preempt-rt page to find the latest patch version for your kernel. Now, you will need to update the installation script accordingly.
+```bash
+cd rt-preempt/ubuntu20.04/ # choose your Ubuntu version, we strongly recommend 20.04
+```
+Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh" such that
+```
+VERSION_MAJOR="your kernel major version"
+VERSION_SECOND="your kernel second version"
+VERSION_MINOR="your kernel minor version"
+```
+Then, run the following commands 
+```bash
+sudo ./enable_kernel_sources.sh
+sudo ./install_rt_preempt_kernel.sh
+```
+
 WARNING: If at any point the installation fails, running the bash file above again will NOT work. Instead, (after you fixed the issues) run each line in the bash file manually (with sudo) from where it stopped. While doing everything manually, also make sure you're in the correct directory as the bash file would cd into some other directories in the process.
 
 After running the bash file, at some point you will be asked if you want to keep the local configuration, press Enter to continue.
