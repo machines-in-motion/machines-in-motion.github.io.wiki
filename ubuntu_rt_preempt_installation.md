@@ -27,11 +27,12 @@ If for some reason, the kernel does not build, check if the following two lines 
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 ```
-Double check this in the ```.config``` file (located in ```~/Downloads/rt_preempt_kernel_install/linux-$(uname -r)```) to make sure the following variables are either commented out or set to blank strings:
+Double check this in the ```.config``` file located in ```~/Downloads/rt_preempt_kernel_install/linux-$(uname -r)``` to make sure the following variables are either commented out or set to blank strings, hence
 ```
 # CONFIG_SYSTEM_TRUSTED_KEYS is not set
 # CONFIG_SYSTEM_REVOCATION_KEYS is not set
 ```
+or
 ```
 CONFIG_SYSTEM_TRUSTED_KEYS=""
 CONFIG_SYSTEM_REVOCATION_KEYS=""
