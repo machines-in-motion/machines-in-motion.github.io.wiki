@@ -37,26 +37,30 @@ Then, run the following commands
 sudo ./enable_kernel_sources.sh
 sudo ./install_rt_preempt_kernel.sh
 ```
-
-WARNING: If at any point the installation fails, running the bash file above again will NOT work. Instead, (after you fixed the issues) run each line in the bash file manually (with sudo).
-
 After running the bash file, at some point you will be asked if you want to keep the local configuration, press Enter to continue.
 After this, you will be asked to edit the config file, follow the instruction written [here](https://github.com/machines-in-motion/ubuntu_installation_scripts/blob/f0970e3c374f35584ad32400150e25af7e7da536/rt-preempt/ubuntu20.04/install_rt_preempt_kernel.sh#L51).
 Save your changes to the ".config" file (default name) and exit the prompt.
+
+The script will then start compiling the kernel and install it.
+
+# Trouble Shooting
+
+If at any point the installation fails and you need to re-run the installation script, you will have to remove the files the script created
+```bash
+sudo rm -rf /root/Downloads/rt_preempt_kernel_install
+```
 
 If for some reason, the kernel does not build, check if the following two lines edited the config file correctly:
 ```bash
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 ```
-Double check this in the ```.config``` file located in ```~/Downloads/rt_preempt_kernel_install/linux-$VERSION_MAJOR.$VERSION_SECOND``` to make sure the following variables are set to blank strings, hence
+Double check this in the ```.config``` file located in ```/root/Downloads/rt_preempt_kernel_install/linux-$VERSION_MAJOR.$VERSION_SECOND``` to make sure the following variables are set to blank strings, hence
 ```
 CONFIG_SYSTEM_TRUSTED_KEYS=""
 CONFIG_SYSTEM_REVOCATION_KEYS=""
 ```
 More information [here](https://askubuntu.com/a/1329625).
 
-Finally, if everything was correctly installed but the kernel does not load after the grub menu. Try to de-activate the secure boot in the bios.
 
-
-
+If everything was correctly installed but the kernel does not load after the grub menu, deactivate secure boot in the BIOS.
