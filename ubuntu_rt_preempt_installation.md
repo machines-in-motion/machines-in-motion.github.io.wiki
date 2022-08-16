@@ -1,6 +1,6 @@
-# Setup the official Ubuntu image
+# Install the official Ubuntu image
 
-Git clone the [Ubuntu installation scripts repo](https://github.com/machines-in-motion/ubuntu_installation_scripts)
+Git clone the [Ubuntu installation scripts repo](https://github.com/machines-in-motion/ubuntu_installation_scripts) and then run the following commands
 
 ```bash
 cd official
@@ -8,8 +8,12 @@ sudo ./setup_ubuntu
 # possible arguments are displayed, for example, installing all dependencies and tools via
 sudo ./setup_ubuntu install all
 ```
+The ```setup_ubuntu``` script has several installation options; namely ```[core|ros|laas|utils|all-code|all]```. We recommend the ```all``` option. If you decide to install the dependencies separately, always proceed in the order: ```core```, ```ros```, ```laas```, ```utils```. If you install with the ```laas``` option first, ros packages will not be installed correctly with the ```ros```option later.
 
-# Installation of the rt-preempt patch
+At the time of writing, part of the LAAS package installation script is broken. However, Pinocchio will be installed correctly. 
+
+# Install the preempt-rt patch
+To do hardware experiments with ```dynamic_graph_head```, you will need patch your Ubuntu kernel with the preempt-rt patch. To do this, follow the following instructions.
 
 First, check your Ubuntu kernel version
 ```bash
