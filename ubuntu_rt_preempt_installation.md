@@ -27,7 +27,7 @@ VERSION_MINOR=2
 VERSION=$VERSION_MAJOR.$VERSION_SECOND.$VERSION_MINOR
 VERSION_PATCH=$VERSION-rt21
 ```
-.
+
 Then, run the following commands 
 ```bash
 sudo ./enable_kernel_sources.sh
