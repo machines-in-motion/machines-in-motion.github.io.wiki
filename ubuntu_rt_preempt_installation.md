@@ -19,7 +19,7 @@ Then, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/pree
 ```bash
 cd rt-preempt/ubuntu20.04/ # choose your Ubuntu version, we strongly recommend 20.04
 ```
-Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh" such that
+Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh``` such that
 ```
 VERSION_MAJOR="your kernel major version"
 VERSION_SECOND="your kernel second version"
