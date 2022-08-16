@@ -19,14 +19,15 @@ Then, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/pree
 ```bash
 cd rt-preempt/ubuntu20.04/ # choose your Ubuntu version, we strongly recommend 20.04
 ```
-Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh```. For Ubuntu 20.04.4 LTS, the corresponding preempt rt patch should have the following version information.
+Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh```. For Ubuntu 20.04.4 LTS, the corresponding preempt rt patch should have the following version information
 ```
 VERSION_MAJOR=5
 VERSION_SECOND=14
 VERSION_MINOR=2
 VERSION=$VERSION_MAJOR.$VERSION_SECOND.$VERSION_MINOR
 VERSION_PATCH=$VERSION-rt21
-```
+```.
+
 Then, run the following commands 
 ```bash
 sudo ./enable_kernel_sources.sh
@@ -44,12 +45,7 @@ If for some reason, the kernel does not build, check if the following two lines 
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 ```
-Double check this in the ```.config``` file located in ```~/Downloads/rt_preempt_kernel_install/linux-$VERSION_MAJOR.$VERSION_SECOND``` to make sure the following variables are either commented out or set to blank strings, hence
-```
-# CONFIG_SYSTEM_TRUSTED_KEYS is not set
-# CONFIG_SYSTEM_REVOCATION_KEYS is not set
-```
-or
+Double check this in the ```.config``` file located in ```~/Downloads/rt_preempt_kernel_install/linux-$VERSION_MAJOR.$VERSION_SECOND``` to make sure the following variables are set to blank strings, hence
 ```
 CONFIG_SYSTEM_TRUSTED_KEYS=""
 CONFIG_SYSTEM_REVOCATION_KEYS=""
