@@ -19,11 +19,13 @@ Then, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/pree
 ```bash
 cd rt-preempt/ubuntu20.04/ # choose your Ubuntu version, we strongly recommend 20.04
 ```
-Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh``` such that
+Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh```. For Ubuntu 20.04.4 LTS, the corresponding preempt rt patch should have the following version information.
 ```
-VERSION_MAJOR="your kernel major version"
-VERSION_SECOND="your kernel second version"
-VERSION_MINOR="your kernel minor version"
+VERSION_MAJOR=5
+VERSION_SECOND=14
+VERSION_MINOR=2
+VERSION=$VERSION_MAJOR.$VERSION_SECOND.$VERSION_MINOR
+VERSION_PATCH=$VERSION-rt21
 ```
 Then, run the following commands 
 ```bash
