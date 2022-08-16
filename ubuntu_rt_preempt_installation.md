@@ -45,12 +45,17 @@ The script will then start compiling the kernel and install it.
 
 # Trouble Shooting
 
-If at any point the installation fails and you need to re-run the installation script, you will have to remove the files the script created
+- If at any point the installation fails and you need to re-run the installation script, remove the files the script created
 ```bash
 sudo rm -rf /root/Downloads/rt_preempt_kernel_install
 ```
 
-If for some reason, the kernel does not build, check if the following two lines edited the config file correctly:
+- If the compilation process gets stuck without any warnings/errors, you can try an alternative compilation command 
+```bash
+make -j$(nproc) deb-pkg
+```
+
+- If for some reason, the kernel does not build, check if the following two lines edited the config file correctly:
 ```bash
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
@@ -60,7 +65,17 @@ Double check this in the ```.config``` file located in ```/root/Downloads/rt_pre
 CONFIG_SYSTEM_TRUSTED_KEYS=""
 CONFIG_SYSTEM_REVOCATION_KEYS=""
 ```
-More information [here](https://askubuntu.com/a/1329625).
+More information [here](https://askubuntu.com/a/1329625). 
+If this is not properly set and you decide to manually edit it, don't re-run the installing script from the start. Instead, start from the line of compilation, it should either be ```make deb-pkg``` or ```make-kpkg```
 
+- If the patched kernel is compiled, yet the installation script shows a file not found error, it may have the wrong file name. In this case, install the following compiled files manually
+```bash
+sudo -s
+cd /root/Downloads/rt_preempt_kernel_install/linux-$VERSION_PATCH 
+# the following files may have different names, change them accordingly
+sudo dpkg -i ../linux-headers-$VERSION_PATCH... .deb 
+sudo dpkg -i ../linux-image-$VERSION_PATCH... .deb
+sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb
+```
 
-If everything was correctly installed but the kernel does not load after the grub menu, deactivate secure boot in the BIOS.
+- If everything was correctly installed but the kernel does not load after the grub menu, deactivate secure boot in the BIOS.
