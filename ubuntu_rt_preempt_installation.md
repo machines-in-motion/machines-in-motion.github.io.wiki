@@ -15,7 +15,7 @@ First, check your Ubuntu kernel version
 ```bash
 uname -r
 ```
-Then, go to the preempt-rt page to find the latest patch version for your kernel. Now, you will need to update the installation script accordingly.
+Then, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/preempt_rt_versions) to find the patch version for your kernel. Now, you will need to update the installation script accordingly.
 ```bash
 cd rt-preempt/ubuntu20.04/ # choose your Ubuntu version, we strongly recommend 20.04
 ```
