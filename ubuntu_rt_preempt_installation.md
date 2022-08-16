@@ -27,13 +27,12 @@ If for some reason, the kernel does not build, check if the following two lines 
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 ```
-To double check this in the ```.config``` file to make sure the following variables are set to a blank string.
+Double check this in the ```.config``` file to make sure the following variables are set to blank strings:
 ```
 CONFIG_SYSTEM_TRUSTED_KEYS=""
 CONFIG_SYSTEM_REVOCATION_KEYS=""
 ```
 More information [here](https://askubuntu.com/a/1329625).
-
 
 Finally, if everything was correctly installed but the kernel does not load after the grub menu. Try to de-activate the secure boot in the bios.
 
