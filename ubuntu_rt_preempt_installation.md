@@ -15,6 +15,8 @@ At the time of writing, part of the LAAS package installation script is broken. 
 # Install the preempt-rt patch
 To conduct hardware experiments with ```dynamic_graph_head```, you will need use preempt-rt patched Linux kernel. To do this, follow the following instructions.
 
+**Warning: The preempt-rt kernel does not support NVIDIA drivers at the moment!**
+
 First, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/preempt_rt_versions) to find the patch version you'd like to install. For Ubuntu 20.04.4 LTS, we recommend the version 5.14.2-rt21. Now, you will need to update the installation script with this information.
 
 ```bash
