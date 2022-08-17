@@ -38,7 +38,7 @@ After running the bash file, at some point you will be asked if you want to keep
 After this, you will be asked to edit the config file, follow the instruction written [here](https://github.com/machines-in-motion/ubuntu_installation_scripts/blob/f0970e3c374f35584ad32400150e25af7e7da536/rt-preempt/ubuntu20.04/install_rt_preempt_kernel.sh#L51).
 Save your changes to the ".config" file (default name) and exit the prompt.
 
-The script will then start compiling the kernel and install it. If everything works our, you can reboot your computer after installation and select the patched kernel in the grub menu. 
+The script will then start compiling the kernel and install it. If everything works out, you can reboot your computer after installation and select the patched kernel in the grub menu. 
 
 Finally, do not forget to add your account to the realtime user group.
 ```bash
