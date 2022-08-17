@@ -47,7 +47,8 @@ sudo usermod -a -G realtime $USER
 
 # Trouble Shooting
 
-- If at any point the installation fails and you need to re-run the installation script, remove the files the script created
+## Re-run the installation script
+If at any point the installation fails and you need to re-run the installation script, remove the files the script created
 ```bash
 sudo rm -rf /root/Downloads/rt_preempt_kernel_install
 ```
