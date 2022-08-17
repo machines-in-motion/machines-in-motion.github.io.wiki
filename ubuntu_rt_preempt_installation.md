@@ -47,15 +47,13 @@ sudo usermod -a -G realtime $USER
 
 # Trouble Shooting
 
-## Re-run the installation script
-If at any point the installation fails and you need to re-run the installation script, remove the files the script created
-```bash
-sudo rm -rf /root/Downloads/rt_preempt_kernel_install
-```
+### Where are the downloaded files?
+The script downloads and compiles the kernel in ```/root/Downloads/rt_preempt_kernel_install```. 
 
-- There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make -j$(nproc) deb-pkg``` solves the problem. 
+### Compile the kernel
+There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make -j$(nproc) deb-pkg``` solves the problem. 
 
-- If the compilation fails with some error messages (in contrast to showing nothing), check if the following two lines edited the config file correctly:
+On the other hand, if the compilation fails with some error messages (in contrast to showing nothing), check if the following two lines edited the config file correctly:
 ```bash
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
@@ -67,7 +65,8 @@ CONFIG_SYSTEM_REVOCATION_KEYS=""
 ```
 More information can be found [here](https://askubuntu.com/a/1329625). 
 
-- If the patched kernel is compiled, yet the installation script shows a file not found error, it may have the wrong file name. In this case, install the following compiled files manually
+### Install the kernel
+If the patched kernel is compiled, yet the installation script shows a file not found error, it may have the wrong file name. In this case, install the following compiled files manually
 ```bash
 sudo -s
 cd /root/Downloads/rt_preempt_kernel_install/linux-$VERSION_PATCH 
@@ -78,11 +77,13 @@ sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb # you probably don't need 
 ```
 After installation, do not forget to manually run the rest of the commands in the installation script for proper configuration. Alternatively, you can also run the installation script again with the compilation/installation commands being commented out.
 
-- If the grub menu does not show up after rebooting. You can manually edit the file ```/etc/default/grub``` to set the following variables
+### Grub menu
+The grub menu allows you to select which kernel to use when the computer is booted. If it does not show up after installation and rebooting. You can manually edit the file ```/etc/default/grub``` to set the following variables
 ```
 GRUB_TIMEOUT_STYLE=menu
 GRUB_TIMEOUT=10
 ```
 Then, run ```sudo update-grub``` and reboot.
 
-- If everything was correctly installed but the kernel does not load after the grub menu, deactivate secure boot in the BIOS.
+### Boot option
+If everything was correctly installed but the kernel does not load after the grub menu, deactivate secure boot in the BIOS.
