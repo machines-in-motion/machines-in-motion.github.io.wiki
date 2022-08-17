@@ -50,7 +50,7 @@ sudo usermod -a -G realtime $USER
 ### Where are the downloaded files?
 The script downloads and compiles the kernel in ```/root/Downloads/rt_preempt_kernel_install```. 
 
-### I can't execute the bash script even with sudo
+### I can't execute the bash script even with sudo.
 You may not have the correct permission. Try ```sudo chmod 777 filename``` to grant read/write/execute access for all users.
 
 ### I can't compile the kernel.
