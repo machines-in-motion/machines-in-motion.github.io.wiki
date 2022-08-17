@@ -13,17 +13,14 @@ The ```setup_ubuntu``` script has several installation options; namely ```[core|
 At the time of writing, part of the LAAS package installation script is broken. However, Pinocchio will be installed correctly. 
 
 # Install the preempt-rt patch
-To do hardware experiments with ```dynamic_graph_head```, you will need patch your Ubuntu kernel with the preempt-rt patch. To do this, follow the following instructions.
+To conduct hardware experiments with ```dynamic_graph_head```, you will need use preempt-rt patched Linux kernel. To do this, follow the following instructions.
 
-First, check your Ubuntu kernel version
+First, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/preempt_rt_versions) to find the patch version you'd like to install. For Ubuntu 20.04.4 LTS, we recommend the version 5.14.2-rt21. Now, you will need to update the installation script with this information.
+
 ```bash
-uname -r
+cd rt-preempt/ubuntu20.04/
 ```
-Then, go to the [preempt-rt page](https://wiki.linuxfoundation.org/realtime/preempt_rt_versions) to find the patch version for your kernel. Now, you will need to update the installation script accordingly.
-```bash
-cd rt-preempt/ubuntu20.04/ # choose your Ubuntu version, we strongly recommend 20.04
-```
-Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh```. For Ubuntu 20.04.4 LTS, the corresponding preempt-rt patch should have the following version information
+Use your favorite editor to update the bash file ```install_rt_preempt_kernel.sh```. 
 ```
 VERSION_MAJOR=5
 VERSION_SECOND=14
@@ -41,7 +38,12 @@ After running the bash file, at some point you will be asked if you want to keep
 After this, you will be asked to edit the config file, follow the instruction written [here](https://github.com/machines-in-motion/ubuntu_installation_scripts/blob/f0970e3c374f35584ad32400150e25af7e7da536/rt-preempt/ubuntu20.04/install_rt_preempt_kernel.sh#L51).
 Save your changes to the ".config" file (default name) and exit the prompt.
 
-The script will then start compiling the kernel and install it.
+The script will then start compiling the kernel and install it. If everything works our, you can reboot your computer after installation and select the patched kernel in the grub menu. 
+
+Finally, do not forget to add your account to the realtime user group.
+```bash
+sudo usermod -a -G realtime $USER
+```
 
 # Trouble Shooting
 
@@ -50,7 +52,7 @@ The script will then start compiling the kernel and install it.
 sudo rm -rf /root/Downloads/rt_preempt_kernel_install
 ```
 
-- If the compilation process gets stuck without any warnings/errors, you can try an alternative compilation command 
+- There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make deb-pkg``` solves the problem. YOu can run the following command to use multiple CPUs for compilation.
 ```bash
 make -j$(nproc) deb-pkg
 ```
@@ -75,7 +77,7 @@ cd /root/Downloads/rt_preempt_kernel_install/linux-$VERSION_PATCH
 # the following files may have different names, change them accordingly
 sudo dpkg -i ../linux-headers-$VERSION_PATCH... .deb 
 sudo dpkg -i ../linux-image-$VERSION_PATCH... .deb
-sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb
+sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb # you probably don't need to install this---further investigation is required.
 ```
 
 - If everything was correctly installed but the kernel does not load after the grub menu, deactivate secure boot in the BIOS.
