@@ -53,7 +53,7 @@ The script downloads and compiles the kernel in ```/root/Downloads/rt_preempt_ke
 ### I can't execute the bash script even with sudo
 You may not have the correct permission. Try ```sudo chmod 777 filename``` to grant read/write/execute access for all users.
 
-### I can't compile the kernel
+### I can't compile the kernel.
 There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make -j$(nproc) deb-pkg``` solves the problem. 
 
 On the other hand, if the compilation fails with some error messages (in contrast to showing nothing), run the following commands
@@ -70,7 +70,7 @@ CONFIG_SYSTEM_REVOCATION_KEYS=""
 ```
 If not, edit them manually and save. More information can be found [here](https://askubuntu.com/a/1329625). 
 
-### I can't install the kernel
+### I can't install the kernel.
 If the patched kernel is compiled, yet the installation script shows a file not found error, it may have the wrong file name. In this case, install the following compiled files manually
 ```bash
 sudo -s
@@ -82,7 +82,7 @@ sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb # you may not need to inst
 ```
 After installation, do not forget to manually run the rest of the commands in the installation script for proper configuration. Alternatively, you can also run the installation script again with the compilation/installation commands being commented out.
 
-### I don't see boot options for the installed kernel
+### I don't see boot options for the installed kernel.
 The grub menu allows you to select which kernel to use. If it does not show up after installation and rebooting. You can manually edit the file ```/etc/default/grub``` to set the following variables
 ```
 GRUB_TIMEOUT_STYLE=menu
@@ -90,5 +90,5 @@ GRUB_TIMEOUT=10
 ```
 Then, run ```sudo update-grub``` and reboot.
 
-### The installed kernel does not boot
+### The installed kernel does not boot.
 If everything was correctly installed but the kernel does not boot after the grub menu, deactivate secure boot in the BIOS.
