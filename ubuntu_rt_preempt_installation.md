@@ -53,17 +53,19 @@ The script downloads and compiles the kernel in ```/root/Downloads/rt_preempt_ke
 ### Compile the kernel
 There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make -j$(nproc) deb-pkg``` solves the problem. 
 
-On the other hand, if the compilation fails with some error messages (in contrast to showing nothing), check if the following two lines edited the config file correctly:
+On the other hand, if the compilation fails with some error messages (in contrast to showing nothing), run the following commands
 ```bash
+sudo -s
+cd /root/Downloads/rt_preempt_kernel_install/linux-$VERSION_PATCH
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 ```
-Double check this in the ```.config``` file located in ```/root/Downloads/rt_preempt_kernel_install/linux-$VERSION_MAJOR.$VERSION_SECOND``` to make sure the following variables are set to blank strings, hence
+And double check that in the ```.config``` file, the following variables are set to blank strings
 ```
 CONFIG_SYSTEM_TRUSTED_KEYS=""
 CONFIG_SYSTEM_REVOCATION_KEYS=""
 ```
-More information can be found [here](https://askubuntu.com/a/1329625). 
+If not, edit them manually and save. More information can be found [here](https://askubuntu.com/a/1329625). 
 
 ### Install the kernel
 If the patched kernel is compiled, yet the installation script shows a file not found error, it may have the wrong file name. In this case, install the following compiled files manually
