@@ -1,6 +1,6 @@
 # Install the official Ubuntu image
 
-Git clone the [Ubuntu installation scripts repo](https://github.com/machines-in-motion/ubuntu_installation_scripts) and then run the following commands
+Git clone the [Ubuntu installation scripts repo](https://github.com/huaijiangzhu/ubuntu_installation_scripts) and then run the following commands
 
 ```bash
 cd official
@@ -75,7 +75,7 @@ cd /root/Downloads/rt_preempt_kernel_install/linux-$VERSION_PATCH
 # the following files may have different names, change them accordingly
 sudo dpkg -i ../linux-headers-$VERSION_PATCH... .deb 
 sudo dpkg -i ../linux-image-$VERSION_PATCH... .deb
-sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb # you probably don't need to install this---further investigation is required.
+sudo dpkg -i ../linux-libc-dev_$VERSION_PATCH... .deb # you may not need to install this---further investigation is required.
 ```
 After installation, do not forget to manually run the rest of the commands in the installation script for proper configuration. Alternatively, you can also run the installation script again with the compilation/installation commands being commented out.
 
