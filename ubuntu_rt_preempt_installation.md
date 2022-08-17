@@ -52,10 +52,7 @@ sudo usermod -a -G realtime $USER
 sudo rm -rf /root/Downloads/rt_preempt_kernel_install
 ```
 
-- There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make deb-pkg``` solves the problem. YOu can run the following command to use multiple CPUs for compilation.
-```bash
-make -j$(nproc) deb-pkg
-```
+- There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```bash make -j$(nproc) deb-pkg``` solves the problem. 
 
 - If for some reason, the kernel does not build, check if the following two lines edited the config file correctly:
 ```bash
