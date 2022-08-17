@@ -50,6 +50,9 @@ sudo usermod -a -G realtime $USER
 ### Where are the downloaded files?
 The script downloads and compiles the kernel in ```/root/Downloads/rt_preempt_kernel_install```. 
 
+### I can't execute the bash script even with sudo
+You may not have the correct permission. Try ```sudo chmod 777 filename``` to grant read/write/execute access for all users.
+
 ### Compile the kernel
 There are two ways to compile the patched kernel: ```make-kpkg``` or ```make deb-pkg```, maintained by different developers. See [here](https://unix.stackexchange.com/questions/238469/difference-between-make-kpkg-and-make-deb-pkg) for more information. If one method fails, try the other one. For example, a known issue with ```make-kpkg``` is that sometimes it gets stuck without any warnings/errors, in this case, using ```make -j$(nproc) deb-pkg``` solves the problem. 
 
