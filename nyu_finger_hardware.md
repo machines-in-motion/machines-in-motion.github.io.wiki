@@ -7,8 +7,6 @@ $ sudo apt update
 $ sudo apt install libcereal-dev doxygen
 ```
 
-# Launching the hardware
-
 Clone the required repositories:
 
 ```bash
@@ -17,27 +15,17 @@ $ treep --clone DG_NYU_FINGER
 $ cd workspace
 ```
 
-__[NOTE__: At the point of writing you have to checkout the devel branch for the `dynamic_graph_manager` repo manually:
-
-```bash
-$ cd src/dynamic_graph_manager
-$ git fetch
-$ git checkout devel
-$ cd ../..
-```
-__].__
-
 and build them:
 
 ```bash
 $ source /opt/ros/foxy/setup.bash
 $ source /opt/openrobots/setup.bash
-
 $ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 $ source install/setup.bash
 ```
 
+# Launching the hardware
 To launch the hardware process for nyu_finger you need to be root. This is as the master-board SDK requires root access for RAW network traffic. You can switch to root on your terminal using
 
 ```bash
