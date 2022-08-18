@@ -1,23 +1,39 @@
 Follow these instructions to setup the NYU finger on a new PC.
 
-## Setting up the PC
+# Install the dependencies
 
-1. Install Ubuntu on the PC. rt kernel is not necessary for the finger. 
-2. Clone the ubuntu_installation_scripts package from following link and run the script to install everything (all option) : https://github.com/machines-in-motion/ubuntu_installation_scripts
-3. Install these two packages after the installation script finishes. 
-```
-pip3 install breathe
+Setup the official Ubuntu image as instructed [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/ubuntu_rt_preempt_installation) and we strongly recommend installing the realtime kernel patched with preempt-rt.
+Some additional packages also need to be installed 
+```bash
+python3 -m install breathe
 sudo apt install libcereal-dev libedit-dev doxygen
 ```
 
-## Installing software for the Robot
+# Install the software stack for Dynamic Graph Head
 
-4. Create a devel directory (mkdir devel)
-5. Clone treep package inside the devel - https://github.com/machines-in-motion/treep_machines_in_motion/
-6. Run ```treep --clone-https DG_NYU_FINGER```
-7. Inside the CMAKE file of dynamic_graph_manager turn off ros compilation option. 
-8. Compile the code. Note : Incase the compile fails the first time, source the workspace and rerun the below command 
-```colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF```
-9. Run this command to give jupyter notebook power to communicate with the robot (change python accordingly)
-```sudo setcap cap_net_admin,cap_net_raw+ep /usr/bin/python3.8```
-10. run a demo to see if everything is fine. 
+Git clone the treep configuration repo. [treep](https://gitlab.is.tue.mpg.de/amd-clmc/treep) is the project manager we use in the Machines in Motion Lab; it allows us to clone all relevant repos for the NYU Finger project in one shot.
+```bash
+mkdir ~/devel
+cd ~/devel
+git clone https://github.com/machines-in-motion/treep_machines_in_motion/
+treep --clone-https DG_NYU_FINGER
+```
+Now the packages you need are cloned in ```~/devel/workspace/src```
+Before compiling the packages, at the time of writing, you need to roll back to an older commit for ```odri_control_interface```
+```bash
+cd ~/devel/workspace/src/odri_control_interface
+git checkout -b old_commit fd83c27
+```
+
+Now, go to the workspace and compile the packages with ```colcon```. This may fail the first time you do it as the ```install/setup.bash`` is not yet sourced. Simply source it if the compilation fails ```source ~/devel/workspace/install/setup.bash```
+```
+cd ~/devel/workspace
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
+```
+
+After the compilation completes, run this command to give Jupyter notebook power to communicate with the robot (change Python version accordingly)
+```bash
+sudo setcap cap_net_admin,cap_net_raw+ep /usr/bin/python3.8
+```
+
+Run a demo to see if everything is fine. 
