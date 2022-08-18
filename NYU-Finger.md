@@ -9,7 +9,7 @@ python3 -m install breathe
 sudo apt install libcereal-dev libedit-dev doxygen
 ```
 
-# Install the software stack for Dynamic Graph Head
+# Install the software stack for NYU Finger
 
 Git clone the treep configuration repo. [treep](https://gitlab.is.tue.mpg.de/amd-clmc/treep) is the project manager we use in the Machines in Motion Lab; it allows us to clone all relevant repos for the NYU Finger project in one shot.
 ```bash
@@ -18,7 +18,7 @@ cd ~/devel
 git clone https://github.com/machines-in-motion/treep_machines_in_motion/
 treep --clone-https DG_NYU_FINGER
 ```
-Now the packages you need are cloned in ```~/devel/workspace/src```
+Now the packages you need are cloned in ```~/devel/workspace/src```.
 Before compiling the packages, at the time of writing, you need to roll back to an older commit for ```odri_control_interface```
 ```bash
 cd ~/devel/workspace/src/odri_control_interface
