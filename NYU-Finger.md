@@ -25,7 +25,7 @@ cd ~/devel/workspace/src/odri_control_interface
 git checkout -b old_commit fd83c27
 ```
 
-Now, go to the workspace and compile the packages with ```colcon```. This may fail the first time you do it as the ```install/setup.bash`` is not yet sourced. Simply source it if the compilation fails ```source ~/devel/workspace/install/setup.bash```
+Now, go to the workspace and compile the packages with ```colcon```. This may fail the first time you do it as the ```install/setup.bash``` is not yet generated and sourced. Simply source it after the first compilation attempt ```source ~/devel/workspace/install/setup.bash```
 ```
 cd ~/devel/workspace
 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
