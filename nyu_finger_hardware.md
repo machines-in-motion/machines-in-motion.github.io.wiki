@@ -1,39 +1,13 @@
-# Installing dependencies 
-Make sure you have setup the official Ubuntu image and installed the realtime rt-preempt kernel as instructed [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/ubuntu_rt_preempt_installation).
-Additionally, you will need to install Cereal and Doxygen
+# Launch the hardware
+Before you start, make sure you have completed the steps [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/nyu_finger_setup).
+
+To launch the hardware process you will need root privilege. This is because the master-board SDK requires root privilege for RAW network traffic. You can switch to root on your terminal using
 
 ```bash
-$ sudo apt update
-$ sudo apt install libcereal-dev doxygen
-```
-
-Clone the required repositories:
-
-```bash
-$ git clone git@github.com:machines-in-motion/treep_machines_in_motion.git
-$ treep --clone DG_NYU_FINGER
-$ cd workspace
-```
-
-and build them:
-
-```bash
-$ source /opt/ros/foxy/setup.bash
-$ source /opt/openrobots/setup.bash
-$ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
-
-$ source install/setup.bash
-```
-
-# Launching the hardware
-To launch the hardware process for nyu_finger you need to be root. This is as the master-board SDK requires root access for RAW network traffic. You can switch to root on your terminal using
-
-```bash
-# Making shell a root-shell
 $ sudo -s
 $ source /opt/ros/foxy/setup.bash
 $ source /opt/openrobots/setup.bash
-$ source install/setup.bash
+$ source /$path_to_your_workspace/install/setup.bash
 ```
 
 From the root terminal, launch the hardware process for NYU Finger by running the following commands:
