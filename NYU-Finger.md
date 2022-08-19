@@ -11,7 +11,7 @@ sudo apt install libcereal-dev libedit-dev doxygen
 
 # Install the software stack for NYU Finger
 
-Git clone the treep configuration repo. [treep](https://gitlab.is.tue.mpg.de/amd-clmc/treep) is the project manager we use in the Machines in Motion Lab; it allows us to clone all relevant repos for the NYU Finger project in one shot.
+Git clone the [treep configuration repo](https://github.com/machines-in-motion/treep_machines_in_motion). It is the project manager we use in the Machines in Motion Lab; it allows us to clone all relevant repos for the NYU Finger project in one shot.
 ```bash
 mkdir ~/devel
 cd ~/devel
