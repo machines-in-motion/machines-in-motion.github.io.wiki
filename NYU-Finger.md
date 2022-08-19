@@ -2,7 +2,7 @@ Follow these instructions to setup the NYU finger on a new PC.
 
 # Install the dependencies
 
-Setup the official Ubuntu image as instructed [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/ubuntu_rt_preempt_installation) and we strongly recommend installing the realtime kernel patched with preempt-rt.
+Setup the official Ubuntu image as instructed [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/ubuntu_rt_preempt_installation) and we strongly recommend installing the realtime kernel patched with preempt-rt (unless you absolutely need CUDA.)
 Some additional packages also need to be installed 
 ```bash
 python3 -m install breathe
