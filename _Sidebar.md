@@ -1,7 +1,7 @@
 - [[Home Page|Home]]
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
-- Our code base
+- Our codebase
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
     - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
 - Build our Code Base
