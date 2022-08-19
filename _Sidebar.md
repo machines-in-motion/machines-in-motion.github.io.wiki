@@ -1,10 +1,10 @@
 - [[Home Page|Home]]
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
-- Our codebase
+- Our Codebase
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
     - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
-- Build our Code Base
+- Build Our Codebase
     - [[Build tools introduction|super_build_and_cmake]]
     - Build chain tutorials
         - [[Using the super build colcon|use_colcon]]
