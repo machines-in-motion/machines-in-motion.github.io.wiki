@@ -24,13 +24,14 @@ Before compiling the packages, at the time of writing, you need to roll back to 
 cd ~/devel/workspace/src/odri_control_interface
 git checkout -b old_commit fd83c27
 ```
+Additionally, you need to toggle off the ```BUILD_ROS_DYNAMIC_GRAPH``` option for ```dynamic_graph_manager``` in ```~/devel/workspace/src/dynamic_graph_manager/CMakeLists.txt```.
 
 Now, go to the workspace and compile the packages with ```colcon```. This may fail the first time you do it as the ```install/setup.bash``` is not yet generated and sourced. Simply source it after the first compilation attempt ```source ~/devel/workspace/install/setup.bash```
 ```
 cd ~/devel/workspace
 source /opt/ros/foxy/setup.bash
 source /opt/openrobots/setup.bash
-colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF -BUILD_ROS_DYNAMIC_GRAPH=OFF
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
 ```
 
 After the compilation completes, run this command to give Jupyter notebook power to communicate with the robot (change Python version accordingly)
