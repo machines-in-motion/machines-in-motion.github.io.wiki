@@ -17,7 +17,7 @@ from nyu_finger import NYUFingerReal
 robot = NYUFingerReal()
 robot.initialize('eth3', [1,2,0]) # ethernet port and motor numbers
 ```
-Note that you need to create a separate wrapper for each of your robot. To initialize the robot, you need to know the Ethernet port the robot is connected to and the motor numbers. The motor numbers depend on the wiring but they are usually written on the robot if it is built by us. Finding the Ethernet port is a bit trickier as you may need to do a bit trial-and-error: first, open a terminal window and type
+Note that you need to create a separate wrapper for each NYU Finger robot. To initialize the robot, you need to know the Ethernet port the robot is connected to and the motor numbers. The motor numbers depend on the wiring but they are usually written on the robot if it is built by us. Finding the Ethernet port is a bit trickier as you may need to do a bit trial-and-error: first, open a terminal window and type
 ```bash
 netstat -i
 ```
