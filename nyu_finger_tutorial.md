@@ -21,9 +21,9 @@ Note that you need to create a separate wrapper for each NYU Finger robot. To in
 ```bash
 netstat -i
 ```
-This will list all of your network interfaces. The ```Kernel``` column shows the interface name and the ```RX-OK/ERR/DRP/OVR``` columns give statistics about the packets that have been received by the interface. ```OK``` stands for packets correctly received. The interface that the robot is connected to should behave as such: 1) when the robot is turned off, the number of the received packets does not change 2) when the robot is switched on, the number of the received packets increases. This way, you can find the Ethernet port connected to the robot. We recommend doing this for one robot at a time.
+This will list all of your network interfaces. The ```Kernel``` column shows the interface name and the ```RX-OK/ERR/DRP/OVR``` columns give statistics about the packets that have been received by the interface. ```OK``` stands for packets correctly received. The interface that the robot is connected to should behave as such: 1) when the robot is turned off, the number of the received packets does not change 2) when the robot is switched on, the number of the received packets increases. If you are not sure, simply try each port sequentially: if the robot is successfully initialized, the LED light should turn to green from red. This way, you can find the Ethernet port connected to the robot. We recommend doing this for one robot at a time.
 
-Once the robot is successfully initialized, the LED light should turn to green from red. Now you can perform some basic operations such as reading joint measurements and sending control torques
+Once the robot is initialized, you can perform some basic operations such as reading joint measurements and sending control torques
 ```python
 q, dq = robot.get_state()
 robot.send_joint_torque(tau)
@@ -37,6 +37,17 @@ To properly communicate with the robot and use advanced functionalities, we use 
 ```bash
 cd ~/devel/workspace/src
 git clone https://github.com/machines-in-motion/nyu_finger_tutorial.git
+```
+
+Still, you need to know the Ethernet port for each robot. This time, we need to save this information in the configuration YAML files. They are located in the ```robot_properties_nyu_finger``` package. When cloned with ```treep```, they should be located at
+```~/devel/workspace/src/robot_properties_nyu_finger/src/robot_properties_nyu_finger/resources/dynamic_graph_manager```. Open the respective YAML file, for example, for NYU TriFinger ```dgm_parameters_nyu_finger_triple[0-2].yaml``` and update the field ```network_id``` with the Ethernet port you found.
+
+Once you update the YAML files, you will have to compile your workspace for the changes to take effect.
+```bash
+cd ~/devel/workspace
+source /opt/ros/foxy/setup.bash
+source /opt/openrobots/setup.bash
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
 ```
 
 ## Calibration
@@ -57,7 +68,23 @@ ipython
 # From within ipython execute the following command.
 run hwp_zerooffset.py
 ```
-This creates a hardware process for each NYU Finger Robot and runs the calibration procedure using zero index offsets after pressing the enter key at startup.
+This creates a hardware process for each NYU Finger Robot and runs the calibration procedure using zero index offsets after pressing the enter key at startup. The idea behind doing this is: since we assume the index offsets are zero, if we move the robot into actual zero configuration, the negated joint positions being measured become the index offsets. This is implemented by the script ```[read_index_offset.py](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/main/read_index_offset.py)```. Again, you need root privilege to do this.
+
+Keep the previous ipython window running and create a new root shell
+```bash
+sudo -s
+source /opt/ros/foxy/setup.bash
+source /opt/openrobots/setup.bash
+source /$path_to_your_workspace/install/setup.bash
+```
+```bash
+cd /$path_to_your_workspace/src/nyu_finger_tutorial
+ipython
+# From within ipython execute the following command.
+run read_index_offset.py.py
+```
+
+This script applies a high damping controller so that once you move each joint to its zero position, it remains there. The shoulder link is a bit heavy so you might still want to hold it at the zero position. The script constantly prints the index offsets, take a screenshot when you think the robot is in zero configuration, you will need these numbers. At the time being, we do not have calibration tools for the NYU Finger Robot, so you will have to eye ball it.
 
 ## Simple PD control
 ## Multithreading with ThreadHead
