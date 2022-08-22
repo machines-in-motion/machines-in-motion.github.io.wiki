@@ -31,8 +31,12 @@ robot.send_joint_torque(tau)
 
 For more information, refer to this [Jupyter notebook](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/6121efcbb65683241b3d5f51628849037c93cbc9/trifinger_prototyping_wrapper.ipynb)
 
-# Dynamic graph head
+# Dynamic Graph Manager (DGM) and Dynamic Graph Head (DGH)
+
+To properly communicate with the robot and use advanced functionalities, we use DGM and DGH. A general tutorial for DGH can be found [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/dgm_head). We provide a gentle introduction using the NYU TriFinger robot as an example.
+
 ## Calibration
+DGM implements a [calibration process](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/general/robot_calibration.md#robot-calibration) for the robot by finding the closest encoder index for each joint. However, to do this you will need to find the index offsets first and update the configuration YAML files accordingly (you only need to do this once.)
 ## Simple PD control
 ## Multithreading with ThreadHead
 ## Seamless simulation with SimHead
