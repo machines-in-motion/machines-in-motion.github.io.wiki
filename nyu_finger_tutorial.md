@@ -39,8 +39,8 @@ cd ~/devel/workspace/src
 git clone https://github.com/machines-in-motion/nyu_finger_tutorial.git
 ```
 
-Still, you need to know the Ethernet port for each robot. This time, we need to save this information in the configuration YAML files. They are located in the ```robot_properties_nyu_finger``` package. When cloned with ```treep```, they should be located at
-```~/devel/workspace/src/robot_properties_nyu_finger/src/robot_properties_nyu_finger/resources/dynamic_graph_manager```. Open the respective YAML file, for example, for NYU TriFinger ```dgm_parameters_nyu_finger_triple[0-2].yaml``` and update the field ```network_id``` with the Ethernet port you found.
+Still, you need to know the Ethernet port and the motor numbers for each robot. This time, you need to save this information in the configuration YAML files. They are located in the ```robot_properties_nyu_finger``` package. When cloned with ```treep```, they should be located at
+```~/devel/workspace/src/robot_properties_nyu_finger/src/robot_properties_nyu_finger/resources/dynamic_graph_manager```. Open the respective YAML file, for example, for NYU TriFinger ```dgm_parameters_nyu_finger_triple[0-2].yaml``` and update the field ```network_id``` and ```motor_numbers``` with the information you found.
 
 Once you update the YAML files, you will have to compile your workspace for the changes to take effect.
 ```bash
@@ -70,13 +70,7 @@ run hwp_zerooffset.py
 ```
 This creates a hardware process for each NYU Finger Robot and runs the calibration procedure using zero index offsets after pressing the enter key at startup. The idea behind doing this is: since we assume the index offsets are zero, if we move the robot into actual zero configuration, the negated joint positions being measured become the index offsets. This is implemented by the script ```[read_index_offset.py](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/main/read_index_offset.py)```. Again, you need root privilege to do this.
 
-Keep the previous ipython window running and create a new root shell
-```bash
-sudo -s
-source /opt/ros/foxy/setup.bash
-source /opt/openrobots/setup.bash
-source /$path_to_your_workspace/install/setup.bash
-```
+Keep the previous ipython window running and create a new root shell (don't forget to source the bash files). Now, in the new root shell, run
 ```bash
 cd /$path_to_your_workspace/src/nyu_finger_tutorial
 ipython
@@ -84,7 +78,9 @@ ipython
 run read_index_offset.py.py
 ```
 
-This script applies a high damping controller so that once you move each joint to its zero position, it remains there. The shoulder link is a bit heavy so you might still want to hold it at the zero position. The script constantly prints the index offsets, take a screenshot when you think the robot is in zero configuration, you will need these numbers. At the time being, we do not have calibration tools for the NYU Finger Robot, so you will have to eye ball it.
+This script applies a high damping controller so that once you move each joint to its zero position, it remains there. The shoulder link is a bit heavy so you might still want to hold it at the zero position. The script constantly prints out the index offsets, take a screenshot when you think all the joints are in zero positions, you will need these numbers. At the time being, we do not have calibration tools for the NYU Finger Robot, so you will have to eye ball it.
+
+Once you obtained the index offsets, update them in the same YAML files storing the Ethernet port and the motor numbers. The respective field is ```index_to_zero_angle```. Again, do not forget the compile your workspace for the changes to take effect.
 
 ## Simple PD control
 ## Multithreading with ThreadHead
