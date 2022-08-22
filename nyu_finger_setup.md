@@ -26,13 +26,14 @@ git checkout -b old_commit fd83c27
 ```
 Additionally, you need to toggle off the ```BUILD_ROS_DYNAMIC_GRAPH``` option for ```dynamic_graph_manager``` in ```~/devel/workspace/src/dynamic_graph_manager/CMakeLists.txt```.
 
-Now, go to the workspace and compile the packages with ```colcon```. This may fail the first time you do it as the ```install/setup.bash``` is not yet generated and sourced. Simply source it after the first compilation attempt ```source ~/devel/workspace/install/setup.bash```
-```
+Now, go to the workspace and compile the packages with ```colcon```.
+```bash
 cd ~/devel/workspace
 source /opt/ros/foxy/setup.bash
 source /opt/openrobots/setup.bash
 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF
 ```
+This may fail the first time you do it as the ```install/setup.bash``` is not yet generated and sourced. Simply source it after the first compilation attempt ```source ~/devel/workspace/install/setup.bash``` and try again.
 
 After the compilation completes, run this command to give Jupyter notebook power to communicate with the robot (change Python version accordingly)
 ```bash
