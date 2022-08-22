@@ -33,10 +33,32 @@ For more information, refer to this [Jupyter notebook](https://github.com/machin
 
 # Dynamic Graph Manager (DGM) and Dynamic Graph Head (DGH)
 
-To properly communicate with the robot and use advanced functionalities, we use DGM and DGH. A general tutorial for DGH can be found [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/dgm_head). We provide a gentle introduction using the NYU TriFinger robot as an example.
+To properly communicate with the robot and use advanced functionalities, we use DGM and DGH. A general tutorial for DGH can be found [here](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/dgm_head). We provide a gentle introduction using the NYU TriFinger robot as an example. First, let us git clone the supplementary code for this tutorial
+```bash
+cd ~/devel/workspace/src
+git clone https://github.com/machines-in-motion/nyu_finger_tutorial.git
+```
 
 ## Calibration
 DGM implements a [calibration process](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/general/robot_calibration.md#robot-calibration) for the robot by finding the closest encoder index for each joint. However, to do this you will need to find the index offsets first and update the configuration YAML files accordingly (you only need to do this once.)
+
+We prepared scripts for this in the supplement code. Note that you will need to run the scripts as the root user
+```bash
+sudo -s
+source /opt/ros/foxy/setup.bash
+source /opt/openrobots/setup.bash
+source /$path_to_your_workspace/install/setup.bash
+```
+From the root shell, launch the hardware process (HWP) for NYU TriFinger by running the following commands:
+
+```bash
+cd /$path_to_your_workspace/src/nyu_finger_tutorial
+ipython
+# From within ipython execute the following command.
+run hwp_zerooffset.py
+```
+This creates a hardware process for each NYU Finger Robot and runs the calibration procedure using zero index offsets after pressing the enter key at startup.
+
 ## Simple PD control
 ## Multithreading with ThreadHead
 ## Seamless simulation with SimHead
