@@ -85,7 +85,7 @@ Once you obtained the index offsets, update them in the same YAML files storing 
 ## Simple PD control
 The process of finding the encoder index position actually shows how the software controls the robot. DGM creates a hardware process to handle the communication with the robot; DGH reads sensor information and writes control commands by accessing the shared memory managed by the hardware process. Simply put, to control the robot, you need to run two scripts sequentially in two different root shells: 1) one that creates the hardware process and calibrates the robot 2) the other that implements your controller.
 
-In the file [```pd_basis.py```](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/6121efcbb65683241b3d5f51628849037c93cbc9/pd_basic.py), we implement simple PD controllers. To run it, first initiate the hardware process and this time use the index offsets you stored in the YAML file.
+In the script [```pd_basic.py```](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/6121efcbb65683241b3d5f51628849037c93cbc9/pd_basic.py), we implement simple PD controllers. To run it, first initiate the hardware process and this time use the index offsets you stored in the YAML file.
 
 ```bash
 cd /$path_to_your_workspace/src/nyu_finger_tutorial
@@ -102,5 +102,12 @@ ipython
 run pd_basic.py
 ```
 
+This script should stabilize your fingers at the zero position. It is a good time to double check if the index offsets you found are correct or not. All fingers should point vertically down!
+
 ## Multithreading with ThreadHead
+One problem with the implementation above is that the controllers are running in an infinite loop and this prevents us from interacting with the ipython window to retrieve and analyze the sensor data. DGH provides a wrapper ```ThreadHead``` to put each controller in a separate thread. We illustrate the usage of ```ThreadHead``` in the script [```pd_multithread.py```](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/6121efcbb65683241b3d5f51628849037c93cbc9/pd_multithread.py). Note that ```ThreadHead``` requires you to provide safety controllers when, for example, the joint limits are violated. The ```HoldPDController``` we used here simply maintains the joint position at which the safety controller is triggered. This may not be an ideal safety controller though. 
+
 ## Seamless simulation with SimHead
+Finally, another advantage of using ```ThreadHead``` is that it enables a seamless transition from simulation to hardware experiments. By simply replacing the ```DGMHead``` object with ```SimHead``` and add it to a simulation environment, you can use virtually the same code for simulation and real robot. This is illustrated in the script [```pd_simulation.py```](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/6121efcbb65683241b3d5f51628849037c93cbc9/pd_simulation.py)
+
+There are many more advanced features built in DGH. Again, for a more detailed tutorial on DGH, refer to [this tutorial](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/dgm_head).
