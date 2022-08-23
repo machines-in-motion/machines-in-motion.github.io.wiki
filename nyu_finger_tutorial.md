@@ -1,4 +1,4 @@
-You can find supplementary code for this tutorial [here](https://github.com/machines-in-motion/nyu_finger_tutorial).
+You can find the supplementary code for this tutorial [here](https://github.com/machines-in-motion/nyu_finger_tutorial).
 
 # Setup the PC
 Before starting this tutorial, make sure you have setup your PC according to the following tutorials
@@ -50,7 +50,7 @@ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD
 ## Calibration
 DGM implements a [calibration process](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/general/robot_calibration.md#robot-calibration) for the robot by finding the [encoder index](https://www.usdigital.com/blog/what-is-an-index-incremental-encoders/) for each joint. However, to do this you will need to find the index offsets first, hence the distance between the encoder index position and the zero joint position we defined in the URDFs. When the joints are at the zero position, the NYU Finger Robot should point vertically down.
 
-Once you find the index offsets, you need to update the configuration YAML files accordingly (you only need to do this once.) We prepared scripts for this procedure in the supplement code. Note that you will need to run the scripts from a root shell
+Once you find the index offsets, you need to update the configuration YAML files accordingly (you only need to do this once.) We prepared scripts for this procedure in the supplementary code. Note that you will need to run the scripts from a root shell
 ```bash
 sudo -s
 source /opt/ros/foxy/setup.bash
@@ -65,7 +65,7 @@ ipython
 # From within ipython execute the following command.
 run hwp_zerooffset.py
 ```
-This creates a hardware process for each NYU Finger Robot and runs the calibration procedure using zero index offsets after pressing the enter key at startup. The idea behind doing this is: if we assume the index offsets to be zero at calibration, then the encoder index position will be treated as the joint zero position by the hardware process. When we move the robot into actual zero positions, the negated joint positions being measured become the index offsets. This is implemented by the script ```[read_index_offset.py](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/main/read_index_offset.py)```. Again, you need root privilege to run it.
+This creates a hardware process for each NYU Finger Robot and runs the calibration procedure using zero index offsets after pressing the enter key at startup. The idea behind doing this is: if we assume the index offsets to be zero at calibration, then the encoder index position will be treated as the joint zero position by the hardware process. When we move the robot into actual zero positions, the negated joint positions being measured become the index offsets. This is implemented by the script [```read_index_offset.py```](https://github.com/machines-in-motion/nyu_finger_tutorial/blob/main/read_index_offset.py). Again, you need root privilege to run it.
 
 Keep the previous ipython window running and create a new root shell (don't forget to source the bash files). Now, in the new root shell, run
 ```bash
