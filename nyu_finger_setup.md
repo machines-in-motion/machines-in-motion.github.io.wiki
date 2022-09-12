@@ -24,7 +24,7 @@ Before compiling the packages, at the time of writing, you need to roll back to 
 cd ~/devel/workspace/src/odri_control_interface
 git checkout -b old_commit fd83c27
 ```
-Additionally, you need to toggle off the ```BUILD_ROS_DYNAMIC_GRAPH``` option for ```dynamic_graph_manager``` in ```~/devel/workspace/src/dynamic_graph_manager/CMakeLists.txt```.
+Additionally, you need to toggle off the ```BUILD_ROS_DYNAMIC_GRAPH``` option for ```dynamic_graph_manager``` in ```~/devel/workspace/src/dynamic_graph_manager/CMakeLists.txt```. Hence, change the line ```OPTION(BUILD_ROS_DYNAMIC_GRAPH "Build with ROS and DynamicGraph" ON)``` to ```OPTION(BUILD_ROS_DYNAMIC_GRAPH "Build with ROS and DynamicGraph" OFF)```.
 
 Now, go to the workspace and compile the packages with ```colcon```.
 ```bash
