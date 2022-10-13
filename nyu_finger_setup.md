@@ -26,6 +26,11 @@ git checkout -b old_commit fd83c27
 ```
 Additionally, you need to toggle off the ```BUILD_ROS_DYNAMIC_GRAPH``` option for ```dynamic_graph_manager``` in ```~/devel/workspace/src/dynamic_graph_manager/CMakeLists.txt```. Hence, change the line ```OPTION(BUILD_ROS_DYNAMIC_GRAPH "Build with ROS and DynamicGraph" ON)``` to ```OPTION(BUILD_ROS_DYNAMIC_GRAPH "Build with ROS and DynamicGraph" OFF)```.
 
+At the time of writing, building the packages requires a lower version of ```mistune```, use the following command to downgrade.
+```bash
+python3 -m pip install mistune==0.8.4
+```
+
 Now, go to the workspace and compile the packages with ```colcon```.
 ```bash
 cd ~/devel/workspace
