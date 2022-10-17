@@ -35,7 +35,16 @@ This page contains instructions that are necessary in addition to the ones given
 11. Now click on the Debug icon (looks like a Spider). This will flash the code on the mircro driver. Refer to this link for more details - https://open-dynamic-robot-initiative.github.io/udriver_firmware/build_instructions.html
 
 What to do in case of errors - 
-1. if you see the error - XDS 100 error, unable to connect to the source it means that the USB is not detected. (Currently investigating how to resolve this issue. ) 
+1. if you see the error -```Error connecting to the target:
+(Error -151 @ 0x0)
+One of the FTDI driver functions used during the connect
+returned bad status or an error. The cause may be one or
+more of: no XDS100 is plugged in, invalid XDS100 serial number,
+blank XDS100 EEPROM, missing FTDI drivers, faulty USB cable.
+Use the xds100serial command-line utility in the 'common/uscif'
+folder to verify the XDS100 can be located.
+(Emulation package 9.9.0.00040)```
+, unable to connect to the source it means that the USB is not detected. (Currently investigating how to resolve this issue. ) 
 
 
 
