@@ -19,6 +19,8 @@
     - [[Building our software stack|building_our_software_stack]]
     - [[Troubleshooting | building_trouble_shooting]]
 - Robot Tutorials
+    - MicroDrivers
+        - [[flashing the microdriver]]
     - Solo12
         - [[Solo12 Simulation|solo12_simulation]]
         - [[Solo12 Hardware|solo12_hardware]]
