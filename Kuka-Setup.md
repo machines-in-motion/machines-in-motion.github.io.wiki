@@ -1,11 +1,24 @@
 ## Hardware setup
 1. Power on the control box (the KUKA cabinet). If the KUKA desktop doesn't turn on, keep rebooting until it does - you'll hear the fan turning on and the yellow monitor light turns to blue.
-2. Turn the key of of the teach pendant and wait for all lights to be green. 
+
+<h1>Machine passwords</h1>
+
+Description | login | pass
+-- | -- | --
+Activate safety configuration on the control panel | - | argus
+Login to Windows embedded on the Control Box | KukaUser | 68kuka1secpw59
+
+
+
+### Moving joints manually
+1. Turn the key of of the teach pendant and wait for all lights to be green. 
+2. Select T1 mode from the control panel (25 % maximum velocity limit & deadman / start program switch must be pressed)
+3. Press grey button to half and move joints
 
 If warnings or error appear, refer to troubleshooting section.
 
 
-## Setup Software for kuka
+## Software setup (torque control using FRI)
 1. After installing Ubuntu run the installation script. 
 NOTE : run the following commands to ensure installation of these packages. 
  ``` 
