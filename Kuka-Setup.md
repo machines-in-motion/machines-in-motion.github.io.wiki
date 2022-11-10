@@ -18,3 +18,9 @@ sudo apt install libcereal-dev libedit-dev doxygen
 3. Run ```sudo chown {username} /dev/cpu_dma_latency```. Refer to the NYU MIM wiki for more info
 4. Configure the Ethernet port following the instructions on the NYU MIM Wiki
 
+### Running the KUKA
+
+1. Open one terminal and source ros, laas packages and your workspace
+2. run ``` ros2 run dg_kuka dgm_iiwa_main ```
+3. Open another terminal. Source ros, laas and your workspace
+4. run ``` python3 your_demo_file.py```
