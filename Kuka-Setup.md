@@ -1,3 +1,10 @@
+## Hardware setup
+1. Power on the control box (the KUKA cabinet). If the KUKA desktop doesn't turn on, keep rebooting until it does - you'll hear the fan turning on and the yellow monitor light turns to blue.
+2. Turn the key of of the teach pendant and wait for all lights to be green. 
+
+If warnings or error appear, refer to troubleshooting section.
+
+
 ## Setup Software for kuka
 1. After installing Ubuntu run the installation script. 
 NOTE : run the following commands to ensure installation of these packages. 
