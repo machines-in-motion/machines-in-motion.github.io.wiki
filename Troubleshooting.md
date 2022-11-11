@@ -1,6 +1,9 @@
 ## KUKA desktop doesn't power on (black screen)
 Make sure all the cables are properly connected and keep rebooting until you hear the second fan turning on - the yellow monitor light will then turn to blue. 
 
+## Joint limits exceeded 
+Each robot joint as a maximum limit. Switch to T1 control mode. From the menu, go to "Joint positions" on the KUKA control. Press the gray button half. Now you can control the joint positions and move them away from the joint limits
+
 ## Safety control warning "Position sensor not mastered"
 
 <img src="pictures/kuka/safety-status.png" width="500px">
