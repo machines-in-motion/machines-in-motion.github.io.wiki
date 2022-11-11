@@ -74,3 +74,14 @@ YOUR DESKTOP SIDE (using dynamic_graph)
 4. `rosrun dynamic_graph_manager run_command
 - Setup the controller that you want to execute
 5. Start the dynamic graph process `rosservice call /dynamic_graph/start_dynamic_graph`
+
+## Editing the Java 
+You may need this if you want to change the low-level PD gains of the Kuka or the hard-coded initial posture of the DGM application. 
+
+IMPORTANT: You will need to use a another Windows computer to synchronize it to the Kuka box (the embedded Windows 7 running on the Kuka box _cannot_ be used for this purpose).
+
+IMPORTANT: You need the SunriseWorkbench version 1.7 from ISO file we have in the lab - ask Sébastien - as the official installation DVD we have for SunriseWorkbench v 1.3 does not include the required FRI extension.
+- Use the SunriseWorkbench editor to modify the application running on the KUKA control panel (in Java)
+- Build and synchronize the Java code with the Kuka box
+- Once synchronized, the Java program shows up on the KUKA control pannel
+Last time it was done was in September 2019 using the Mocap desktop. 
