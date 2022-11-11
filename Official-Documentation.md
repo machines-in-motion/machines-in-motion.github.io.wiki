@@ -6,7 +6,7 @@ The KUKA iiwa comes with 3 different software packages:
 
 ### Sunrise OS 
 
-[[document/kuka/KUKA_Sunrise_OS_13_en.pdf]]
+[doc](document/kuka/KUKA_Sunrise_OS_13_en.pdf)
 
 ## Hardware
 
