@@ -1,14 +1,8 @@
 ## Hardware setup
 1. Power on the control box (the KUKA cabinet). If the KUKA desktop doesn't turn on, keep rebooting until it does - you'll hear the fan turning on and the yellow monitor light turns to blue.
 
-<h1>Machine passwords</h1>
-
-Description | login | pass
--- | -- | --
-Activate safety configuration on the control panel | - | argus
-Login to Windows embedded on the Control Box | KukaUser | 68kuka1secpw59
-
-
+### Machine passwords
+See on the [NYU wiki](https://wikis.nyu.edu/display/machinesinmotion/KUKA+iiwa)
 
 ### Moving joints manually
 1. Turn the key of of the teach pendant and wait for all lights to be green. 
