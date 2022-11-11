@@ -6,9 +6,30 @@ The KUKA iiwa comes with 3 different software packages:
 
 ### Sunrise OS 
 
-[doc](document/kuka/KUKA_Sunrise_OS_13_en.pdf)
+[KUKA_Sunrise_OS_13_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/KUKA_Sunrise_OS_13_en.pdf)
+
+### Connectivity 
+
+[KUKA_LWRiiwa_SunriseConnectivity_FRI_17_de.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/KUKA_LWRiiwa_SunriseConnectivity_FRI_17_de.pdf)
+
+[KUKA_SunriseConnectivity_Servoing_17_de.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/KUKA_SunriseConnectivity_Servoing_17_de.pdf)
+
+### FRI 
+
+[KUKA_SunriseConnectivity_FRI_15_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/KUKA_SunriseConnectivity_FRI_15_en.pdf)
+
 
 ## Hardware
 
 The precise model name of our robot is: KUKA LWR iiwa R820 14 with Medien-Flansch Elektrisch 
 
+
+[BA_KUKA_Sunrise_Cabinet_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/BA_KUKA_Sunrise_Cabinet_en.pdf)
+
+[BA_LBR_iiwa_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/BA_LBR_iiwa_en.pdf)
+
+[LBR_iiwa_Quick_Start_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/LBR_iiwa_Quick_Start_en.pdf)
+
+[Option_Media_Flange_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/Option_Media_Flange_en.pdf)
+
+[Safety_LBR_iiwa_en.pdf](https://github.com/machines-in-motion/machines-in-motion.github.io/wiki/documents/kuka/Safety_LBR_iiwa_en.pdf)
