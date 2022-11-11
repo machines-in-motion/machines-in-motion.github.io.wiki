@@ -32,6 +32,7 @@
     - Kuka
         - [[Kuka setup]]
         - [[Troubleshooting]]
+        - [[Official Documentation]]
     - Programming
         - [[Dynamic Graph Head|dgm_head]]
 - Debugging
