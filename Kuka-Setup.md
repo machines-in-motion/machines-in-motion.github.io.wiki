@@ -84,4 +84,5 @@ IMPORTANT: You need the SunriseWorkbench version 1.7 from ISO file we have in th
 - Use the SunriseWorkbench editor to modify the application running on the KUKA control panel (in Java)
 - Build and synchronize the Java code with the Kuka box
 - Once synchronized, the Java program shows up on the KUKA control pannel
+
 Last time it was done was in September 2019 using the Mocap desktop. 
