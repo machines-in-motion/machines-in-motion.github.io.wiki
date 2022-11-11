@@ -31,6 +31,7 @@
         - [[NYU Finger Tutorial|nyu_finger_tutorial]]
     - Kuka
         - [[Kuka setup]]
+        - [[Troubleshooting]]
     - Programming
         - [[Dynamic Graph Head|dgm_head]]
 - Debugging
