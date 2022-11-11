@@ -85,4 +85,4 @@ IMPORTANT: You need the SunriseWorkbench version 1.7 from ISO file we have in th
 - Build and synchronize the Java code with the Kuka box
 - Once synchronized, the Java program shows up on the KUKA control pannel
 
-Last time it was done was in September 2019 using the Mocap desktop. 
+Last time it was done was in September 2019 using the Vicon desktop. 
