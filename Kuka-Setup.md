@@ -1,7 +1,9 @@
 ## Hardware setup
 BEFORE DOING ANYTHING make sure that the robot is at a safe distance from people, walls & surroundings !
+### Turn on the robot 
 1. Power on the control box (the KUKA cabinet). 
 2. Enter the machine password (see on the [NYU wiki](https://wikis.nyu.edu/display/machinesinmotion/KUKA+iiwa))
+3. Turn the key switch on the control panel when all lights are green. 
 
 ### Moving joints manually
 1. Turn the key of of the teach pendant and wait for all lights to be green. 
@@ -34,8 +36,41 @@ sudo apt install libcereal-dev libedit-dev doxygen
 4. Configure the Ethernet port following the instructions on the NYU MIM Wiki
 
 ### Running the KUKA
+CONTROL PANEL SIDE
+1. Check if the correct application is running on the KUKA control pannel
+- From the main KUKA contorl pannel, select "Applications"
+- From the expanded menu select "StartDGM"
 
+2. To start the application, you need to press some buttons on the KUKA control pannel
+- Hold the gray deadman-switch to half
+- Pressing the green button starts the application
+- Hold the green button to keep the application running
+- When losing the green button, the application keeps running, but the motor brakes kick in
+- When holding the green button again, the robot moves back to the initial position and afterwards processes the received commands
+- NOTE: The initial position is hardcoded in the [Java DGM software](https://git-amd.tuebingen.mpg.de/amd-clmc/iiwa_sunrise_dgm/blob/master/iiwa_sunrise_dgm/src/dgm/StartDGM.java#L87)
+
+4. To avoid holding the green & gray button and also to allow faster motions, switch the mode to "automode"
+- Turn the key on the top (next to red emergency stop_ on the KUKA control pannel to the horizontal)
+- Select "Aut" (Auto) mode
+- By default the "T1" mode is used
+- T1: 25 % maximum velocity limit & deadman / start program switch must be pressed,
+- T2: 100% maximum velocity & deadman / start program switch must be pressed
+
+If the program running on the KUKA control pannel has an error (e.g. because exceeding the joint limits, going too fast, ...)
+- Select the program from the top
+- Stop the program by clicking on the "document with red-cross" button
+
+YOUR DESKTOP SIDE (using dg_head)
 1. Open one terminal and source ros, laas packages and your workspace
 2. run ``` ros2 run dg_kuka dgm_iiwa_main ```
 3. Open another terminal. Source ros, laas and your workspace
 4. run ``` python3 your_demo_file.py```
+
+YOUR DESKTOP SIDE (using dynamic_graph)  
+1. Source workspace, ros & laas packages
+2. Start ros_core 
+3. Start the `dgm_iiwa` executeable from the iiwa_robot (at point of writing Dec 18, 2019:  ./build/catkin/robots/iiwa_robot/src/dgm_iiwa)
+- On the Kuka remote control, a dialog should pop up. Confirm to run DGM there.
+4. `rosrun dynamic_graph_manager run_command
+- Setup the controller that you want to execute
+5. Start the dynamic graph process `rosservice call /dynamic_graph/start_dynamic_graph`
