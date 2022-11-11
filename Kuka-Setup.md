@@ -1,8 +1,7 @@
 ## Hardware setup
-1. Power on the control box (the KUKA cabinet). If the KUKA desktop doesn't turn on, keep rebooting until it does - you'll hear the fan turning on and the yellow monitor light turns to blue.
-
-### Machine passwords
-See on the [NYU wiki](https://wikis.nyu.edu/display/machinesinmotion/KUKA+iiwa)
+BEFORE DOING ANYTHING make sure that the robot is at a safe distance from people, walls & surroundings !
+1. Power on the control box (the KUKA cabinet). 
+2. Enter the machine password (see on the [NYU wiki](https://wikis.nyu.edu/display/machinesinmotion/KUKA+iiwa))
 
 ### Moving joints manually
 1. Turn the key of of the teach pendant and wait for all lights to be green. 
