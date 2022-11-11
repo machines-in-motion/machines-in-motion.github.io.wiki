@@ -12,6 +12,8 @@ If warnings or error appear, refer to troubleshooting section.
 
 
 ## Software setup (torque control using FRI)
+
+### Install & build the code
 1. After installing Ubuntu run the installation script. 
 NOTE : run the following commands to ensure installation of these packages. 
  ``` 
@@ -24,7 +26,7 @@ sudo apt install libcereal-dev libedit-dev doxygen
 5. build the workspace in release mode 
 ```colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF```
 
-## One Time Setups for Kuka communication 
+### Configure the FRI connection
 
 1. Ensure that the Ethernet port from the Kuka box is connected to your PC
 2. Add yourself to the realtime user group
