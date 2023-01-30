@@ -24,6 +24,25 @@ Before compiling the packages, at the time of writing, you need to roll back to 
 cd ~/devel/workspace/src/odri_control_interface
 git checkout -b old_commit fd83c27
 ```
+Then, make the following changes in ```~/devel/workspace/src/odri_control_interface/CMakeLists.txt```
+1. Remove the following lines
+```
+  findpython(REQUIRED)
+  search_for_boost_python(REQUIRED)
+```
+2. Update the eigenpy version requirement
+```
+add_project_dependency(eigenpy 2.7.10 REQUIRED PKG_CONFIG_REQUIRES
+                         "eigenpy >= 2.7.10")
+```
+3. Modify the yaml library target from
+```target_link_libraries(${PROJECT_NAME} ${YAML_CPP_LIBRARIES})```
+to 
+```
+target_link_libraries(${PROJECT_NAME} yaml-cpp)
+```
+See [this PR](https://github.com/open-dynamic-robot-initiative/odri_control_interface/pull/17/commits) for more details.
+
 Additionally, you need to toggle off the ```BUILD_ROS_DYNAMIC_GRAPH``` option for ```dynamic_graph_manager``` in ```~/devel/workspace/src/dynamic_graph_manager/CMakeLists.txt```. Hence, change the line ```OPTION(BUILD_ROS_DYNAMIC_GRAPH "Build with ROS and DynamicGraph" ON)``` to ```OPTION(BUILD_ROS_DYNAMIC_GRAPH "Build with ROS and DynamicGraph" OFF)```.
 
 At the time of writing, building the packages requires a lower version of ```mistune```, use the following command to downgrade.
