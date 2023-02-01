@@ -61,10 +61,10 @@ If the program running on the KUKA control pannel has an error (e.g. because exc
 - Stop the program by clicking on the "document with red-cross" button
 
 YOUR DESKTOP SIDE (using dg_head)
-1. Open one terminal and source ros, laas packages and your workspace
-2. run ``` ros2 run dg_kuka dgm_iiwa_main ```
+1. Open one terminal and run ```sudo -s``` and source your workspace, ros & openrobots
+2. Run ``` ros2 run dg_kuka dgm_iiwa_main ```
 3. Open another terminal. Source ros, laas and your workspace
-4. run ``` python3 your_demo_file.py```
+4. Run ``` python3 your_demo_file.py```
 
 YOUR DESKTOP SIDE (using dynamic_graph)  
 1. Source workspace, ros & laas packages
