@@ -46,3 +46,13 @@ To order new spare fuses, use [this reference ](https://www.mouser.com/ProductDe
 ## CK_COMPOUND_RETURN_ERROR with "Wrong FRI session state in "Monitoring (Wait)" in setup phase of FRI motion"
 It's a latency issue . You may also see in the DGM logs :  permission denied on "dev/cpu_dma_latency"`
 The fix is simply to give permission ``` sudo chown {username} /dev/cpu_dma_latency ```
+
+## Memory allocation errors
+If you see ```mlockall failed: Cannot allocate memory``` when running the DGM, try to run with ```sudo -s```.
+ 
+If you see something like : 
+``` 
+[foonathan::memory] Allocator foonathan::memory::new_allocator (at (nil)) leaked 400 bytes. 
+[foonathan::memory] Allocator foonathan::memory::heap_allocator (at (nil)) leaked 33384 bytes.
+```
+make sure that you have a clean ros install (see [ubuntu installation scripts](https://github.com/machines-in-motion/ubuntu_installation_scripts))
