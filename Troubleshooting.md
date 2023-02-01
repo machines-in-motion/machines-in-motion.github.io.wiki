@@ -14,6 +14,9 @@ The axis need to be mastered.
 - Select Mastering . Keep the enabling switch (grey) pressed while mastering an axis
 Sometimes, mastering fails in which case, just reboot the robot and try again
 
+## Unable to master axis XXX : moving to pre-mastering position failed with time-out
+Reboot the cabinet, un-master and re-master all axes starting from axis 7.
+
 ## Safety control warning "Position sensor not referenced"
 The "position sensor not referenced" warning does not seem to prevent mastering nor to have all green lights & operate the robot.
 
