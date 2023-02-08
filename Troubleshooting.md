@@ -1,6 +1,9 @@
 ## KUKA desktop doesn't power on (black screen)
 Make sure all the cables are properly connected and keep rebooting until you hear the second fan turning on - the yellow monitor light will then turn to blue. 
 
+## Nothing happens + "timout before FRI State reached GOOD or EXCELLENT" when starting StartDGM app
+It's most likely an ethernet configuration issue. Make sure you can ping the robot ip and that you are using the right ethernet port. 
+
 ## Joint limits exceeded 
 Each robot joint as a maximum limit. When exceeding it, you'll hear a click sound from the robot, lights will turn red on the control panel and you might see something like "hardware limit exceeded..." in the logs.
 - Switch to T1 control mode (turn key-switch)
