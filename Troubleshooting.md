@@ -2,7 +2,7 @@
 Make sure all the cables are properly connected and keep rebooting until you hear the second fan turning on - the yellow monitor light will then turn to blue. 
 
 ## Joint limits exceeded 
-Each robot joint as a maximum limit. 
+Each robot joint as a maximum limit. When exceeding it, you'll hear a click sound from the robot, lights will turn red on the control panel and you might see something like "hardware limit exceeded..." in the logs.
 - Switch to T1 control mode (turn key-switch)
 - Click on the "LBR_iiwa_14_R..." tab from the control panel and go to "Joint positions"
 - Press the gray button half. If the axis names on the right side are highlighted in white, you can control the joint positions and move them away from the joint limits using the "-/+" buttons on the right side of the panel.
