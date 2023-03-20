@@ -83,8 +83,10 @@ IMPORTANT: You will need to use a another Windows computer to synchronize it to 
 IMPORTANT: You need the SunriseWorkbench version 1.7 from ISO file we have in the lab - ask Sébastien - as the official installation DVD we have for SunriseWorkbench v 1.3 does not include the required FRI extension.
 
 **IMPORTANT: !!! DANGER ZONE !!! Make sure you keep track of all the changes made here (it's only local code - no git repo)**
-- Use the SunriseWorkbench editor to modify the application running on the KUKA control panel (in Java)
-- Build and synchronize the Java code with the Kuka box
-- Once synchronized, the Java program shows up on the KUKA control pannel
+- Connect your Windows PC to the KUKA sunrise cabinet on the X66 ethernet port
+- Open the SunriseWorkbench editor 
+- Modify the Java code of the StartDGM application 
+- Build and synchronize the Java code (no application should be running on the control panel)
+- Once synchronized, the modified Java program shows up on the KUKA control panel
 
-Last time it was done was in September 2019 using the Vicon desktop. 
+Last time it was done was in Feb 2023 using the Vicon desktop. 
