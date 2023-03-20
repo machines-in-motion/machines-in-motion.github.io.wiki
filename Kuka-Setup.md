@@ -81,6 +81,8 @@ You may need this if you want to change the low-level PD gains of the Kuka or th
 IMPORTANT: You will need to use a another Windows computer to synchronize it to the Kuka box (the embedded Windows 7 running on the Kuka box _cannot_ be used for this purpose).
 
 IMPORTANT: You need the SunriseWorkbench version 1.7 from ISO file we have in the lab - ask Sébastien - as the official installation DVD we have for SunriseWorkbench v 1.3 does not include the required FRI extension.
+
+**IMPORTANT: !!! DANGER ZONE !!! Make sure you keep track of all the changes made here (it's only local code - no git repo)**
 - Use the SunriseWorkbench editor to modify the application running on the KUKA control panel (in Java)
 - Build and synchronize the Java code with the Kuka box
 - Once synchronized, the Java program shows up on the KUKA control pannel
