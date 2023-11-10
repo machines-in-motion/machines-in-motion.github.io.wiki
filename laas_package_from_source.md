@@ -1,6 +1,6 @@
 # LAAS - 
 
-NOTE : This option should only be used when absolutely necessary. Prefer to install with RobotPkg or pip. 
+NOTE : This option should only be used when absolutely necessary. Prefer to install with robotPkg or pip . 
 
 ## Clone LAAS Packages
 Go to your workspace.
