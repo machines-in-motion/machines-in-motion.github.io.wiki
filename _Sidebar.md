@@ -2,7 +2,7 @@
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
 - Introduction 
-    - [[How to get started | get_started]
+    - [[How to get started | get_started]]
 - Our Codebase
     - [[BiconMP - Non linear MPC framework for Multiped Robots|BiconMP]]
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
