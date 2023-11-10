@@ -2,6 +2,7 @@
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
 - Our Codebase
+    - [[BiconMP - A non linear model predictive control framework for legged robots |biconMP]]
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
 - Build Our Codebase
     - [[Build tools introduction|super_build_and_cmake]]
