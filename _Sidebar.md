@@ -1,6 +1,8 @@
 - [[Home Page|Home]]
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
+- Introduction 
+    - [[How to get started | get_started]
 - Our Codebase
     - [[BiconMP - Non linear MPC framework for Multiped Robots|BiconMP]]
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
@@ -19,21 +21,22 @@
     - [[Building our software stack|building_our_software_stack]]
     - [[Troubleshooting | building_trouble_shooting]]
 - Robot Tutorials
-    - MicroDrivers
-        - [[flashing the microdriver]]
-    - Solo12
-        - [[Solo12 Simulation|solo12_simulation]]
-        - [[Solo12 Hardware|solo12_hardware]]
-    - Bolt
-        - [[Bolt Hardware|bolt_hardware]]
-    - NYUFinger
-        - [[NYU Finger Setup|nyu_finger_setup]]
-        - [[NYU Finger Tutorial|nyu_finger_tutorial]]
+    - Programming
+        - [[Dynamic Graph Head|dgm_head]]
+    - ODRI Robots    
+        - MicroDrivers
+            - [[flashing the microdriver]]
+        - Solo12
+            - [[Solo12 Simulation|solo12_simulation]]
+            - [[Solo12 Hardware|solo12_hardware]]
+        - Bolt
+            - [[Bolt Hardware|bolt_hardware]]
+        - NYUFinger
+            - [[NYU Finger Setup|nyu_finger_setup]]
+            - [[NYU Finger Tutorial|nyu_finger_tutorial]]
     - Kuka
         - [[Kuka setup]]
         - [[Troubleshooting]]
         - [[Official Documentation]]
-    - Programming
-        - [[Dynamic Graph Head|dgm_head]]
 - Debugging
     - [[Debugging python bindings over c++|debug_python_bindings]]
