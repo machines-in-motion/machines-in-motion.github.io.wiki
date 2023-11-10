@@ -2,7 +2,7 @@
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
 - Our Codebase
-    - [[BiconMP Trajectory Optimization for Multiped Robots|BiconMP]]
+    - [[BiconMP - Non linear MPC framework for Multiped Robots|BiconMP]]
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
 - Build Our Codebase
     - [[Build tools introduction|super_build_and_cmake]]
