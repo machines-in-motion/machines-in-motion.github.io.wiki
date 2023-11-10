@@ -20,6 +20,8 @@ A nice place to start with croccoddyl is this [repository](https://github.com/ma
 
 Easy starting point to setup non linear MPC automatically from templated config files is [croco_mpc_utils](https://github.com/machines-in-motion/croco_mpc_utils). It contains APIs that make problem constructions easy. The same principles can be used for other robots as well. This setup can also be used to run MPC on the robots.  
 
+## Non linear optimization packages
+
 There are two places one can start to look 
 1. [mim_solvers](https://github.com/machines-in-motion/mim_solvers) - This package contains efficiently implemented SQPs that exploit sparsity for optimal control problems. The also contain several solver options underneath to switch between based on preference. 
 2. [BiconMP](https://github.com/machines-in-motion/croco_mpc_utils) - Its a fast non linear optimization package for MPC. The details on how to use it are in the repository. 
