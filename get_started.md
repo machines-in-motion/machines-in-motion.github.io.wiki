@@ -1,3 +1,5 @@
+# Getting Started
+
 Welcome to the Machines in Motion Lab !! In this page you will learn how to get started with using the codebase in the lab. 
 
 The most commonly used packages used in the lab are : 
