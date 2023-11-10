@@ -2,8 +2,8 @@
 - [[Contribute to the wiki | wiki_contribution]]
 - [[Logo]]
 - Our Codebase
+    - [[BiconMP Trajectory Optimization for Multiped Robots|BiconMP]]
     - [[Kino-dynamic Trajectory Optimization for Multiped Robots|kino_dyn_planner]]
-    - [[Building the Robotics Analysis Interface (RAI), alias 'how-to-plot?'|rai]]
 - Build Our Codebase
     - [[Build tools introduction|super_build_and_cmake]]
     - Build chain tutorials
