@@ -31,3 +31,52 @@ Note : The recommendation is to use mim_solvers over biconvexMP because it more 
 ## Getting started with robot hardware 
 
 Check the links in the wiki for robot hardware. They provide information on how to work with the robots in the lab ! 
+
+## Setup a new machine to run experiments on the KUKA
+The goal of this section is to setup a new machine and environment to run experiments on the KUKA. This setup is currently used for KUKA demos on the `gold` desktop. The main idea is to have ROS 2 globally installed while building / installing a colcon workspace _inside_ a dedicated conda environment. 
+ 
+- Install Ubuntu 22.04 and create an Ubuntu pro account to setup the real-time kernel using `pro enable realtime-kernel`. You can get more information [here](https://www.acontis.com/en/ubuntu-linux-realtime-howto.html). 
+
+- Install ROS 2 [humble](https://docs.ros.org/en/humble/Installation.html) and some additional libraries (those might be unnecessary because of conda but it needs to be confirmed).
+    - sudo `apt-get install libcereal-dev`
+    - sudo `apt-get libncurses5-dev`
+    - sudo `apt-get freeglut3-dev`
+- Install [miniconda](https://docs.conda.io/projects/miniconda/en/latest/miniconda-install.html)
+- Create a conda environment and activate it 
+
+`conda create -n demo`
+
+`conda activate demo`
+
+- Setup the conda environment. Note that we install `cmake` and `colcon` _inside_ the conda environment and use those to build the colcon workspace. This is a good practice. Indeed, using colcon / cmake from the global ROS2 install (i.e. _outside_ the conda environment) results in a messy installation of python libraries in conda. Also, we need to impose the version of cmake to 3.23 (instead of more recent version found by conda) because some CMake macros used in un-maintained repos are unavailable. Finally, the version of python is imposed by the dynamic graph manager which finds python outside the conda environment.  
+
+`conda install python==3.10`
+
+`conda install mim-solvers -c conda-forge`
+
+`conda install cmake==3.23 pkg-config colcon-common-extensions -c conda-forge`
+
+`conda install catkin_pkg empy lark -c conda-forge`
+
+`conda install ncurses -c conda-forge`
+
+`conda install websockets`
+
+`conda install matplotlib`
+
+`conda install -c conda-forge robot_descriptions`
+
+pip install pybullet
+
+- Create your workspace, e.g. `mkdir workspace_demo`
+
+- Clone the source code inside the workspace (either by hand or using treep). The provided demo workspace on `gold` contains all necessary repos to run constrained MPC experiments (SQP paper) and the polishing task in MPC using online estimation (ICRA).
+
+# Launch Kuka DGM
+1. sudo -s
+2. source /opt/ros/humble/setup.bash
+3. source /home/kuka/miniconda3/envs/test/setup.bash
+4. ros2 run dg_kuka dgm_iiwa_main
+
+
+
