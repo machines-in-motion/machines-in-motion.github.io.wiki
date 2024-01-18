@@ -33,11 +33,13 @@ Note : The recommendation is to use mim_solvers over biconvexMP because it more 
 Check the links in the wiki for robot hardware. They provide information on how to work with the robots in the lab ! 
 
 ## Setup a new machine to run experiments on the KUKA
-The goal of this section is to setup a new machine and environment to run experiments on the KUKA. This setup is currently used for KUKA demos on the `gold` desktop. The main idea is to have ROS 2 globally installed while building / installing a colcon workspace _inside_ a dedicated conda environment. 
+The goal of this section is to setup a new machine and environment to run experiments on the KUKA. 
+
+This setup is currently used for KUKA demos on the `gold` desktop. The main idea is to have ROS 2 globally installed while building / installing a colcon workspace _inside_ a dedicated conda environment. 
  
 - Install Ubuntu 22.04 and create an Ubuntu pro account to setup the real-time kernel using `pro enable realtime-kernel`. You can get more information [here](https://www.acontis.com/en/ubuntu-linux-realtime-howto.html). 
 
-- Install ROS 2 [humble](https://docs.ros.org/en/humble/Installation.html) and some additional libraries (those might be unnecessary because of conda but it needs to be confirmed).
+- Install ROS 2 [humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) (desktop install + development tools). Some additional libraries (those might be unnecessary because of conda but it needs to be confirmed).
     - sudo `apt-get install libcereal-dev`
     - sudo `apt-get libncurses5-dev`
     - sudo `apt-get freeglut3-dev`
