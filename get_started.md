@@ -39,10 +39,18 @@ This setup is currently used for KUKA demos on the `gold` desktop. The main idea
  
 - Install Ubuntu 22.04 and create an Ubuntu pro account to setup the real-time kernel using `pro enable realtime-kernel`. You can get more information [here](https://www.acontis.com/en/ubuntu-linux-realtime-howto.html). 
 
-- Install ROS 2 [humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) (desktop install + development tools). Some additional libraries (those might be unnecessary because of conda but it needs to be confirmed).
-    - sudo `apt-get install libcereal-dev`
-    - sudo `apt-get libncurses5-dev`
-    - sudo `apt-get freeglut3-dev`
+- Install ROS 2 [humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) (desktop install + development tools + additional libraries required to build the workspace). 
+    - `sudo apt install ros-humble-desktop`
+    - `sudo apt install ros-dev-tools`
+    - `sudo apt install python3-colcon-common-extensions`
+    - `sudo apt-get install libcereal-dev`
+    - `sudo apt-get libncurses5-dev`
+    - `sudo apt-get freeglut3-dev`
+
+Note that this could be greatly simplified as most of those libraries will be installed again by conda in each specific environment. 
+It would be nice to try to replace the previous commands by `sudo apt install ros-humble-ros-base` 
+
+
 - Install [miniconda](https://docs.conda.io/projects/miniconda/en/latest/miniconda-install.html)
 - Create a conda environment and activate it 
 
@@ -79,6 +87,7 @@ pip install pybullet
 2. source /opt/ros/humble/setup.bash
 3. source /home/kuka/miniconda3/envs/test/setup.bash
 4. ros2 run dg_kuka dgm_iiwa_main
+5. In a seperate terminal, apply step 1, 2 and 3 and run your python script. [Here](https://github.com/machines-in-motion/StagewiseSQP/blob/main/kuka_dgh/demos/launch_expe.py) is an example.
 
 
 
