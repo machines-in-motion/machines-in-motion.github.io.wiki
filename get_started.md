@@ -76,11 +76,17 @@ It would be nice to try to replace the previous commands by `sudo apt install ro
 
 `conda install -c conda-forge robot_descriptions`
 
-pip install pybullet
+`pip install pybullet`
 
 - Create your workspace, e.g. `mkdir workspace_demo`
 
 - Clone the source code inside the workspace (either by hand or using treep). The provided demo workspace on `gold` contains all necessary repos to run constrained MPC experiments (SQP paper) and the polishing task in MPC using online estimation (ICRA).
+
+- Build and install with colcon:
+
+`colcon build --merge-install --install-base $CONDA_PREFIX --cmake-args -DCMAKE_BUILD_TYPE=Release -DPYBIND11_TEST=OFF -DBUILD_TESTING=OFF`
+
+One can use `cmake .. -DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX -DCMAKE_BUILD_TYPE=Release` with `make [-j6] && make install` to build packages one by one.
 
 # Launch Kuka DGM
 1. sudo -s
