@@ -65,5 +65,14 @@ If you see something like :
 make sure that you have a clean ros install (see [ubuntu installation scripts](https://github.com/machines-in-motion/ubuntu_installation_scripts))
 
 
-## Cannot bind port 
-fiond lsof -i :30200
+## binding port number 30200 failed!
+Find process PID running on that port
+```lsof -i :30200```
+Output : 
+```
+COMMAND     PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+dgm_iiwa_ 72687 root    5u  IPv4 434170      0t0  UDP *:30200 ```
+Kill it 
+```
+sudo kill -9 72687
+```
