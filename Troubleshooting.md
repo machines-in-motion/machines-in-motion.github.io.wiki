@@ -63,3 +63,7 @@ If you see something like :
 [foonathan::memory] Allocator foonathan::memory::heap_allocator (at (nil)) leaked 33384 bytes.
 ```
 make sure that you have a clean ros install (see [ubuntu installation scripts](https://github.com/machines-in-motion/ubuntu_installation_scripts))
+
+
+## Cannot bind port 
+fiond lsof -i :30200
