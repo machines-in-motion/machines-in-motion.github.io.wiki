@@ -71,8 +71,7 @@ Find process PID running on that port
 Output : 
 ```
 COMMAND     PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
-dgm_iiwa_ 72687 root    5u  IPv4 434170      0t0  UDP *:30200 ```
+dgm_iiwa_ 72687 root    5u  IPv4 434170      0t0  UDP *:30200
+```
 Kill it 
-```
-sudo kill -9 72687
-```
+```sudo kill -9 72687```
