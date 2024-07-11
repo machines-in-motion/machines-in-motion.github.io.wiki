@@ -75,3 +75,7 @@ dgm_iiwa_ 72687 root    5u  IPv4 434170      0t0  UDP *:30200
 ```
 Kill it 
 ```sudo kill -9 72687```
+
+## Safety controller - no safe connection to PDS4 - No connection to actuator device 
+![IMG_6133](https://github.com/user-attachments/assets/d683cd92-9322-480b-817d-5fb891bc3f6f)
+Description: The robot has hit a joint limit. It is impossible to jog the axis manually in T1 mode, nor to re-master the axes (pressing grey button on the smartPAD does not highlight the axes). Hard reboot of the sunrise cabinet and re-mastering the axes solved the issue.
