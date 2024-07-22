@@ -95,5 +95,21 @@ One can use `cmake .. -DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX -DCMAKE_BUILD_TYPE=Re
 4. ros2 run dg_kuka dgm_iiwa_main
 5. In a seperate terminal, apply step 1, 2 and 3 and run your python script. [Here](https://github.com/machines-in-motion/StagewiseSQP/blob/main/kuka_dgh/demos/launch_expe.py) is an example.
 
+# Troubleshooting
+
+Error during colcon build
+
+`--- stderr: real_time_tools`
+
+`/usr/bin/ld: cannot find -ledit: No such file or directory`
+
+`/usr/bin/ld: cannot find -lXmu: No such file or directory`
+
+Fix:
+
+`
+apt install xmu headers`
+
+`apt install libedit headers`
 
 
