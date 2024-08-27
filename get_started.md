@@ -64,7 +64,7 @@ It would be nice to try to replace the previous commands by `sudo apt install ro
 
 `conda install mim-solvers -c conda-forge`
 
-`conda install cmake==3.23 pkg-config colcon-common-extensions -c conda-forge`
+`conda install cmake==3.23 setuptools=69.5.1 pkg-config colcon-common-extensions -c conda-forge`
 
 `conda install catkin_pkg empy lark -c conda-forge`
 
